@@ -1,5 +1,23 @@
 export const galleryItems = [
   {
+    id: 110,
+    image: '/images/gallery/grad-5.jpg',
+    title: 'Graduation Party',
+    category: 'Graduation',
+  },
+  {
+    id: 111,
+    image: '/images/gallery/grad-2.jpg',
+    title: 'Graduation Party',
+    category: 'Graduation',
+  },
+  {
+    id: 112,
+    image: '/images/gallery/birthday-5.jpg',
+    title: 'Birthday Party',
+    category: 'Birthday',
+  },
+  {
     id: 1,
     image: '/images/gallery/wedding-4.jpg',
     title: 'Wedding Celebration',

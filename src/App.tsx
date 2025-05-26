@@ -9,6 +9,7 @@ import BookNow from './pages/BookNow';
 import Contact from './pages/Contact';
 import Blog from './pages/Blog';
 import BlogArticle from './pages/BlogArticle';
+import Products from './pages/Products';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/gallery" element={<Gallery />} />
+            <Route path="/products" element={<Products />} />
             <Route path="/book-now" element={<BookNow />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/blog" element={<Blog />} />

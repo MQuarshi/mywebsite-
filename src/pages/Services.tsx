@@ -96,11 +96,11 @@ export default function Services() {
                 whileHover={{ scale: 1.07, rotate: 2 }}
                 className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all"
               >
-                <div className="relative h-80">
+                <div className="relative h-80 bg-white flex items-center justify-center">
                   <img
                     src={booth.image}
                     alt={`Atlanta ${booth.title} photobooth rental`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <div className="p-8">

@@ -298,11 +298,11 @@ export default function Home() {
               >
                 <Link to={service.href} className="block">
                   <div className="relative rounded-2xl overflow-hidden">
-                    <div className="aspect-w-16 aspect-h-9 h-80">
+                    <div className="aspect-w-16 aspect-h-9 h-[400px] bg-white flex items-center justify-center">
                       <img
                         src={service.image}
                         alt={service.title + ' Atlanta photobooth rental'}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
