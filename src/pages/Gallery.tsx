@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { galleryItems } from '../data/galleryItems';
+import Seo from '../components/Seo';
 
 const categories = ['All', 'Wedding', 'Corporate', 'Birthday', 'Graduation', 'Baby Shower', 'Anniversary'];
 
@@ -14,17 +15,25 @@ export default function Gallery() {
 
   return (
     <div className="pt-16">
+      <Seo
+        title="Photo Booth Gallery | Atlanta Events | In The Moment ATL"
+        description="See our Atlanta photo booth rentals in action — real weddings, corporate events, birthdays, graduations & baby showers across metro Atlanta."
+        path="/gallery"
+      />
       {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-br from-primary-pink/10 via-white to-purple-100">
-        <div className="container">
+      <section className="bg-gradient-to-b from-primary-pink/5 to-white">
+        <div className="container py-20 md:py-28">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.7 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <h1 className="heading-1 mb-6 text-transparent bg-clip-text bg-gradient-to-r from-primary-pink to-purple-600 font-extrabold">Our Gallery</h1>
-            <p className="text-xl text-gray-700 font-light">
+            <p className="text-sm font-semibold tracking-[0.25em] uppercase text-primary-pink mb-6">
+              Our Work
+            </p>
+            <h1 className="heading-1 text-gray-900 mb-6">Our Gallery</h1>
+            <p className="text-lg md:text-xl text-gray-600 font-light leading-relaxed">
               Take a look at some of our favorite moments captured at events we've had the
               pleasure of being part of.
             </p>
@@ -33,17 +42,17 @@ export default function Gallery() {
       </section>
 
       {/* Category Filter */}
-      <section className="section bg-gradient-to-br from-white via-primary-pink/5 to-purple-50">
+      <section className="section pt-0">
         <div className="container">
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
             {categories.map((category) => (
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-6 py-2 rounded-full font-semibold transition-all duration-200 shadow-md hover:scale-110 hover:bg-primary-pink hover:text-white focus:outline-none focus:ring-2 focus:ring-primary-pink/50 ${
+                className={`px-6 py-2 rounded-full font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-pink/50 ${
                   selectedCategory === category
-                    ? 'bg-primary-pink text-white scale-110'
-                    : 'bg-gray-100 text-gray-600 hover:bg-primary-pink/80'
+                    ? 'bg-primary-pink text-white shadow-soft'
+                    : 'bg-white text-gray-600 border border-gray-200 hover:border-primary-pink hover:text-primary-pink'
                 }`}
               >
                 {category}
@@ -60,8 +69,7 @@ export default function Gallery() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                whileHover={{ scale: 1.07, rotate: 2 }}
-                className="group relative aspect-square overflow-hidden rounded-2xl cursor-pointer shadow-xl hover:shadow-2xl transition-all"
+                className="group relative aspect-square overflow-hidden rounded-2xl cursor-pointer shadow-soft hover:shadow-lg transition-all duration-300"
                 onClick={() => setSelectedImage(item)}
               >
                 {item.type === 'video' ? (
@@ -78,7 +86,7 @@ export default function Gallery() {
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 )}
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">

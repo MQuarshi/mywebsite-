@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
-  SparklesIcon, 
+import {
+  SparklesIcon,
   ArrowRightIcon,
   TruckIcon,
   GiftIcon,
@@ -9,6 +9,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { galleryItems } from '../data/galleryItems';
 import { useRef, useEffect } from 'react';
+import Seo from '../components/Seo';
 
 const features = [
   {
@@ -38,19 +39,19 @@ const services = [
     title: '360° Video Booth',
     description: 'Create viral content',
     image: '/images/services/360-booth.png',
-    href: '/services#360-booth',
+    href: '/360-photo-booth-rental-atlanta',
   },
   {
     title: 'Selfie Photo Booth',
     description: 'Classic meets modern',
     image: '/images/services/selfie-booth.png',
-    href: '/services#selfie-booth',
+    href: '/selfie-photo-booth-rental-atlanta',
   },
   {
     title: 'Deluxe Selfie Booth',
     description: 'Premium experience with props',
     image: '/images/services/deluxe selfie booth.png',
-    href: '/services#deluxe-selfie',
+    href: '/dslr-photo-booth-rental-atlanta',
   },
   {
     title: 'Event Rentals',
@@ -78,6 +79,13 @@ const testimonials = [
   },
 ];
 
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.6 },
+};
+
 export default function Home() {
   const carouselRef = useRef<HTMLDivElement>(null);
 
@@ -102,9 +110,14 @@ export default function Home() {
 
   return (
     <div className="pt-16">
+      <Seo
+        title="Atlanta Photo Booth Rental | 360 & Selfie Booths | In The Moment ATL"
+        description="Luxury photo booth rentals in Atlanta, GA. 360 video booths, selfie booths & event rentals for weddings, corporate events & parties. Delivery, setup & attendant included. Book today!"
+        path="/"
+      />
       {/* Hero Section */}
       <section
-        className="relative py-28 md:py-40 flex items-center justify-center overflow-hidden"
+        className="relative py-32 md:py-44 flex items-center justify-center overflow-hidden"
         style={{
           backgroundImage: "url('/images/banner.png')",
           backgroundSize: 'cover',
@@ -112,61 +125,46 @@ export default function Home() {
           backgroundRepeat: 'no-repeat',
         }}
       >
-        {/* Animated Gradient Overlay (shimmer) */}
-        <div className="absolute inset-0 bg-black/60 z-10" />
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          <div className="w-full h-full bg-gradient-to-r from-primary-pink/20 via-purple-400/20 to-primary-pink/20 animate-gradient-x opacity-40" style={{ animationDuration: '18s' }} />
-        </div>
-        <div className="container relative z-30">
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="container relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-4xl mx-auto text-center"
+            transition={{ duration: 0.7 }}
+            className="max-w-3xl mx-auto text-center"
           >
-            <motion.h1
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="heading-2 text-white font-display mb-4 text-center drop-shadow-[0_2px_24px_rgba(0,0,0,0.7)]"
-              style={{ textShadow: '0 0 32px #FF69B4, 0 0 16px #fff' }}
-            >
-              Turning Moments <br />
-              Into Memories
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="text-2xl md:text-3xl font-light text-white mb-8 text-center drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]"
-              style={{ textShadow: '0 0 16px #fff, 0 0 8px #FF69B4' }}
-            >
-              Atlanta's Most Loved Photo Booth Rentals
-            </motion.p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-              <Link to="/services" className="btn-primary">
-                View Services
-              </Link>
-              <Link to="/book-now" className="btn-secondary">
+            <p className="text-sm font-semibold tracking-[0.25em] uppercase text-primary-pink mb-6">
+              In The Moment ATL
+            </p>
+            <h1 className="heading-1 text-white mb-6">
+              Atlanta Photo Booth Rentals
+              <span className="block italic">That Turn Moments Into Memories</span>
+            </h1>
+            <p className="text-lg md:text-xl text-white/80 font-light leading-relaxed mb-10">
+              Luxury 360 video booths, selfie booths, and event rentals for weddings, corporate
+              events, and celebrations across metro Atlanta.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to="/book-now" className="btn-primary">
                 Book Now
+              </Link>
+              <Link to="/services" className="btn-secondary">
+                View Services
               </Link>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Featured Moments Section (original carousel) */}
+      {/* Featured Moments Section */}
       <section className="section bg-gray-50 overflow-hidden">
         <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center mb-16"
-          >
-            <h2 className="heading-2 mb-4 text-transparent bg-clip-text bg-gradient-to-r from-primary-pink to-purple-600 font-extrabold">Featured Moments</h2>
-            <p className="text-xl text-gray-600">
+          <motion.div {...fadeUp} className="max-w-2xl mx-auto text-center mb-16">
+            <p className="text-sm font-semibold tracking-[0.25em] uppercase text-primary-pink mb-4">
+              Gallery
+            </p>
+            <h2 className="heading-2 text-gray-900 mb-4">Featured Moments</h2>
+            <p className="text-lg text-gray-600 font-light">
               Take a peek at some of our favorite captures
             </p>
           </motion.div>
@@ -205,7 +203,7 @@ export default function Home() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
@@ -230,23 +228,18 @@ export default function Home() {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className="section bg-gradient-to-br from-primary-pink/10 via-white to-purple-100 py-20">
+      <section className="section">
         <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center mb-16"
-          >
-            <h2 className="heading-2 mb-4 text-transparent bg-clip-text bg-gradient-to-r from-primary-pink to-purple-600 font-extrabold">
-              Why Choose In The Moment?
-            </h2>
-            <p className="text-xl text-gray-700 font-light">
+          <motion.div {...fadeUp} className="max-w-2xl mx-auto text-center mb-16">
+            <p className="text-sm font-semibold tracking-[0.25em] uppercase text-primary-pink mb-4">
+              Why Choose Us
+            </p>
+            <h2 className="heading-2 text-gray-900 mb-4">Why Choose In The Moment?</h2>
+            <p className="text-lg text-gray-600 font-light">
               We don't just show up — we show out. Here's why our clients love working with us:
             </p>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
             {features.map((feature, index) => (
               <motion.div
                 key={feature.title}
@@ -254,14 +247,13 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                whileHover={{ scale: 1.07, rotate: -2 }}
-                className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all flex flex-col items-center"
+                className="bg-white rounded-2xl p-8 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="mb-6 flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-primary-pink to-purple-500 shadow-lg">
-                  <feature.icon className="h-8 w-8 text-white" />
+                <div className="mb-6 flex items-center justify-center h-12 w-12 rounded-xl bg-primary-pink/10">
+                  <feature.icon className="h-6 w-6 text-primary-pink" />
                 </div>
-                <h3 className="heading-3 mb-3 text-primary-pink font-bold">{feature.title}</h3>
-                <p className="text-gray-700 text-lg leading-relaxed font-medium">{feature.description}</p>
+                <h3 className="text-xl font-display font-bold text-gray-900 mb-3">{feature.title}</h3>
+                <p className="text-gray-600 font-light leading-relaxed">{feature.description}</p>
               </motion.div>
             ))}
           </div>
@@ -269,20 +261,15 @@ export default function Home() {
       </section>
 
       {/* Featured Services Section */}
-      <section className="section bg-gradient-to-br from-white via-primary-pink/5 to-purple-50">
+      <section className="section bg-gray-50">
         <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center mb-16"
-          >
-            <h2 className="heading-2 mb-4 text-transparent bg-clip-text bg-gradient-to-r from-primary-pink to-purple-600 font-extrabold">
-              Featured Services
-            </h2>
-            <p className="text-xl text-gray-700 font-light">
-              Discover our range of premium Atlanta photo booth experiences, including the Atlanta 360 booth and Atlanta selfie booth.
+          <motion.div {...fadeUp} className="max-w-2xl mx-auto text-center mb-16">
+            <p className="text-sm font-semibold tracking-[0.25em] uppercase text-primary-pink mb-4">
+              Services
+            </p>
+            <h2 className="heading-2 text-gray-900 mb-4">Featured Services</h2>
+            <p className="text-lg text-gray-600 font-light">
+              Discover our range of premium Atlanta photo booth experiences.
             </p>
           </motion.div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -293,22 +280,21 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                whileHover={{ scale: 1.07, rotate: 2 }}
-                className="group bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all"
+                className="group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 <Link to={service.href} className="block">
-                  <div className="relative rounded-2xl overflow-hidden">
-                    <div className="aspect-w-16 aspect-h-9 h-[400px] bg-white flex items-center justify-center">
+                  <div className="relative overflow-hidden">
+                    <div className="h-[320px] bg-white flex items-center justify-center">
                       <img
                         src={service.image}
                         alt={service.title + ' Atlanta photobooth rental'}
                         className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                      <h3 className="text-2xl font-bold drop-shadow-lg">{service.title}</h3>
-                    </div>
+                  </div>
+                  <div className="p-6 border-t border-gray-100">
+                    <h3 className="text-xl font-display font-bold text-gray-900 mb-1">{service.title}</h3>
+                    <p className="text-gray-600 font-light text-sm">{service.description}</p>
                   </div>
                 </Link>
               </motion.div>
@@ -318,23 +304,18 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="section bg-gradient-to-br from-primary-pink/10 via-white to-purple-100">
+      <section className="section">
         <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center mb-16"
-          >
-            <h2 className="heading-2 mb-4 text-transparent bg-clip-text bg-gradient-to-r from-primary-pink to-purple-600 font-extrabold">
-              What People Are Saying
-            </h2>
-            <p className="text-xl text-gray-700 font-light">
+          <motion.div {...fadeUp} className="max-w-2xl mx-auto text-center mb-16">
+            <p className="text-sm font-semibold tracking-[0.25em] uppercase text-primary-pink mb-4">
+              Testimonials
+            </p>
+            <h2 className="heading-2 text-gray-900 mb-4">What People Are Saying</h2>
+            <p className="text-lg text-gray-600 font-light">
               Join hundreds of satisfied clients who chose In The Moment
             </p>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {testimonials.map((testimonial, index) => (
               <motion.div
                 key={index}
@@ -342,13 +323,13 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                whileHover={{ scale: 1.05, rotate: 1 }}
-                className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all"
+                className="bg-white rounded-2xl p-8 shadow-soft hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
-                <p className="text-gray-700 mb-4 text-lg font-medium">"{testimonial.quote}"</p>
+                <p className="text-4xl text-primary-pink font-display leading-none mb-4">"</p>
+                <p className="text-gray-600 font-light leading-relaxed mb-6">{testimonial.quote}</p>
                 <div>
-                  <p className="font-semibold text-primary-pink">{testimonial.author}</p>
-                  <p className="text-sm text-gray-500">{testimonial.event}</p>
+                  <p className="font-semibold text-gray-900">{testimonial.author}</p>
+                  <p className="text-sm text-primary-pink">{testimonial.event}</p>
                 </div>
               </motion.div>
             ))}
@@ -357,26 +338,28 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="section bg-gradient-to-r from-primary-pink to-purple-600 text-white">
+      <section className="section bg-gray-50">
         <div className="container">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center"
+            {...fadeUp}
+            className="max-w-4xl mx-auto text-center bg-gradient-to-br from-primary-pink/10 to-purple-100/60 rounded-3xl px-8 py-16 md:py-20"
           >
-            <h2 className="heading-2 mb-6 font-extrabold text-white drop-shadow-lg">Ready to Create Unforgettable Memories?</h2>
-            <p className="text-xl text-white/90 mb-8 font-light">
-              Let's make your Atlanta event truly special with our premium photo booth experiences, including Atlanta 360 booth and Atlanta selfie booth rentals.
+            <h2 className="heading-2 text-gray-900 mb-4">Ready to Create Unforgettable Memories?</h2>
+            <p className="text-lg text-gray-600 font-light mb-8 max-w-xl mx-auto">
+              Let's make your Atlanta event truly special with our premium photo booth experiences.
             </p>
-            <Link to="/book-now" className="btn-primary bg-white text-primary-pink font-bold text-lg px-8 py-4 rounded-full shadow-lg hover:bg-primary-pink hover:text-white transition-all duration-200 inline-flex items-center animate-bounce">
-              Book Now
-              <ArrowRightIcon className="ml-2 h-5 w-5" />
-            </Link>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to="/book-now" className="btn-primary inline-flex items-center">
+                Book Now
+                <ArrowRightIcon className="ml-2 h-5 w-5" />
+              </Link>
+              <Link to="/contact" className="btn-secondary">
+                Contact Us
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>
     </div>
   );
-} 
+}

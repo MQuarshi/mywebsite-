@@ -1,10 +1,13 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import Seo from '../components/Seo';
+import { SITE } from '../lib/seo';
 
 const articles = [
   {
     slug: "360-booth-atlanta-trend",
     title: "Why the 360 Booth is Atlanta's Hottest Event Trend",
+    description: "Discover why the 360 video booth is taking over Atlanta weddings, parties & corporate events — how it works and why guests love it.",
     image: "/images/blog/DSC03232.jpg",
     content: (
       <>
@@ -25,6 +28,7 @@ const articles = [
   {
     slug: "things-to-know-photo-booth-rental",
     title: "5 Things to Know Before Renting a Photo Booth",
+    description: "Space, power, props, sharing & attendants — the 5 essentials to check before booking a photo booth rental for your Atlanta event.",
     image: "/images/blog/20190213_GJP_503-edited-e1612882937558-1048x532.jpg",
     content: (
       <>
@@ -42,6 +46,7 @@ const articles = [
   {
     slug: "get-the-most-out-of-your-photo-booth",
     title: "Get the Most Out of Your Photo Booth Rental",
+    description: "Placement, props, overlays & sharing tips to make your photo booth the highlight of your Atlanta event.",
     image: "/images/blog/couple_in_photo_booth_black_and_white.webp",
     content: (
       <>
@@ -63,6 +68,7 @@ const articles = [
   {
     slug: "in-the-moment-difference",
     title: "How In The Moment Makes Your Event Unforgettable",
+    description: "Luxury props, pro attendants & cutting-edge booths — what sets In The Moment ATL apart from other Atlanta photo booth companies.",
     image: "/images/blog/0c2430_58f9839b7b92431b924d37ca6e8dae89~mv2.avif",
     content: (
       <>
@@ -94,7 +100,25 @@ export default function BlogArticle() {
   }
 
   return (
-    <div className="pt-16 min-h-screen bg-gradient-to-br from-primary-pink/10 via-white to-purple-100">
+    <div className="pt-16 min-h-screen bg-white">
+      <Seo
+        title={`${article.title} | In The Moment ATL`}
+        description={article.description}
+        path={`/blog/${article.slug}`}
+        image={article.image}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: article.title,
+            description: article.description,
+            image: `${SITE.url}${article.image}`,
+            url: `${SITE.url}/blog/${article.slug}`,
+            author: { '@type': 'Organization', name: SITE.name },
+            publisher: { '@id': `${SITE.url}/#business` },
+          },
+        ]}
+      />
       <section className="container py-16 max-w-3xl mx-auto">
         <Link to="/blog" className="text-primary-pink font-semibold mb-8 inline-block hover:underline">← Back to Blog</Link>
         <motion.div

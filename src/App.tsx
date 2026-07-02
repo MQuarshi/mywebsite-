@@ -10,6 +10,8 @@ import Contact from './pages/Contact';
 import Blog from './pages/Blog';
 import BlogArticle from './pages/BlogArticle';
 import Products from './pages/Products';
+import ServiceLanding from './pages/ServiceLanding';
+import { landingPages } from './data/landingPages';
 
 function App() {
   return (
@@ -27,6 +29,9 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogArticle />} />
+            {landingPages.map((page) => (
+              <Route key={page.path} path={page.path} element={<ServiceLanding page={page} />} />
+            ))}
           </Routes>
         </main>
         <Footer />
@@ -35,4 +40,4 @@ function App() {
   );
 }
 
-export default App; 
+export default App;

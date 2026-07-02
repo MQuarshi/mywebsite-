@@ -49,34 +49,84 @@ const navigation = {
   ],
 };
 
+const services = [
+  { name: '360 Photo Booth Rental Atlanta', href: '/360-photo-booth-rental-atlanta' },
+  { name: 'Selfie Photo Booth Rental Atlanta', href: '/selfie-photo-booth-rental-atlanta' },
+  { name: 'DSLR Photo Booth Rental Atlanta', href: '/dslr-photo-booth-rental-atlanta' },
+  { name: 'Wedding Photo Booth Atlanta', href: '/wedding-photo-booth-atlanta' },
+  { name: 'Corporate Photo Booth Atlanta', href: '/corporate-photo-booth-atlanta' },
+  { name: 'Atlanta Event Rentals', href: '/services' },
+];
+
 export default function Footer() {
   return (
-    <footer className="bg-white">
-      <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <nav className="flex flex-wrap justify-center -mx-5 -my-2" aria-label="Footer">
-          {navigation.main.map((item) => (
-            <div key={item.name} className="px-5 py-2">
-              <Link to={item.href} className="text-base text-gray-500 hover:text-primary-pink">
-                {item.name}
-              </Link>
-            </div>
-          ))}
-        </nav>
-        <div className="mt-8 flex justify-center space-x-6">
-          {navigation.social.map((item) => (
-            <a key={item.name} href={item.href} className="text-gray-400 hover:text-primary-pink">
-              <span className="sr-only">{item.name}</span>
-              <item.icon className="h-6 w-6" aria-hidden="true" />
+    <footer className="bg-gray-50 border-t border-gray-100">
+      <div className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+          {/* Brand + contact */}
+          <div>
+            <img
+              src="/images/logo.png"
+              alt="In The Moment ATL photo booth rental logo"
+              className="h-12 w-12 object-contain mb-4"
+            />
+            <p className="font-display font-bold text-gray-900 text-lg mb-2">In The Moment ATL</p>
+            <p className="text-gray-500 text-sm font-light leading-relaxed mb-4">
+              Luxury photo booth rentals for weddings, corporate events, and celebrations across
+              metro Atlanta.
+            </p>
+            <a href="tel:+14042005677" className="block text-primary-pink font-semibold hover:underline mb-1">
+              (404) 200-5677
             </a>
-          ))}
+            <a href="mailto:qmekaila@gmail.com" className="block text-gray-500 text-sm hover:text-primary-pink">
+              qmekaila@gmail.com
+            </a>
+          </div>
+
+          {/* Services */}
+          <div>
+            <p className="font-semibold text-gray-900 mb-4">Services</p>
+            <ul className="space-y-2">
+              {services.map((item) => (
+                <li key={item.name}>
+                  <Link to={item.href} className="text-sm text-gray-500 hover:text-primary-pink">
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <p className="font-semibold text-gray-900 mb-4">Company</p>
+            <ul className="space-y-2">
+              {navigation.main.map((item) => (
+                <li key={item.name}>
+                  <Link to={item.href} className="text-sm text-gray-500 hover:text-primary-pink">
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex space-x-5">
+              {navigation.social.map((item) => (
+                <a key={item.name} href={item.href} className="text-gray-400 hover:text-primary-pink">
+                  <span className="sr-only">{item.name}</span>
+                  <item.icon className="h-6 w-6" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="mt-8 flex flex-col items-center space-y-4">
-          <img
-            src="/images/logo.png"
-            alt="In The Moment Logo"
-            className="h-12 w-12 object-contain mb-2"
-          />
-          <p className="text-center text-base text-gray-400">
+
+        <div className="border-t border-gray-200 pt-8">
+          <p className="text-center text-sm text-gray-400 font-light mb-3">
+            Proudly serving Atlanta, Buckhead, Midtown, Decatur, Marietta, Sandy Springs,
+            Alpharetta, Smyrna, Roswell, Duluth, McDonough, Stockbridge, Douglasville, and the
+            entire metro Atlanta area.
+          </p>
+          <p className="text-center text-sm text-gray-400">
             &copy; {new Date().getFullYear()} In The Moment Photo Booth. All rights reserved.
           </p>
         </div>

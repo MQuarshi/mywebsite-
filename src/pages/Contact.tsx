@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import Seo from '../components/Seo';
+import { faqSchema } from '../lib/seo';
 
 const socialLinks = [
   {
@@ -38,20 +40,102 @@ const socialLinks = [
   },
 ];
 
+const faqs = [
+  {
+    question: "What's included in a photo booth rental?",
+    answer:
+      'Each rental includes delivery, setup, an on-site attendant, unlimited photos or videos, custom overlays, a digital gallery, and instant sharing features. Our 360 booth also comes with LED lighting and a red carpet.',
+  },
+  {
+    question: 'How much does a photo booth rental cost in Atlanta?',
+    answer:
+      'Pricing depends on the booth type, event duration, and any add-ons. Packages typically range from $300 to $800+. Reach out for a custom quote — we respond within 24 hours.',
+  },
+  {
+    question: 'How far in advance should I book a photo booth?',
+    answer:
+      'We recommend booking 2 to 6 months in advance for weddings and 3 to 6 weeks for parties and corporate events. Popular Saturday dates in Atlanta fill up fastest.',
+  },
+  {
+    question: 'How early do you arrive before the event?',
+    answer:
+      "We typically arrive 60 to 90 minutes early to set up and test equipment. We'll coordinate exact timing with your venue.",
+  },
+  {
+    question: 'How much space does a photo booth need?',
+    answer:
+      'The selfie booth fits in roughly an 8x8 ft space, and the 360 booth needs about 10x10 ft. Both need access to a standard power outlet within 25 feet.',
+  },
+  {
+    question: 'Do you provide props and backdrops?',
+    answer:
+      'Yes — trendy props are included with every rental. You can use your venue as the backdrop or add a custom backdrop as an upgrade.',
+  },
+  {
+    question: 'Can photos and videos be customized with our names or logo?',
+    answer:
+      'Absolutely. Custom overlays with names, dates, event themes, or company logos are included with every rental.',
+  },
+  {
+    question: 'What other event rentals do you offer?',
+    answer:
+      'We also rent out throne chairs, balloon garlands, and marquee letters. Bundle them with a booth for a discount.',
+  },
+  {
+    question: 'Where do you deliver in Georgia?',
+    answer:
+      "We're based in Atlanta and serve the entire metro area, including Buckhead, Decatur, Marietta, Sandy Springs, Alpharetta, McDonough, and beyond. Travel fees may apply outside a 30-mile radius.",
+  },
+  {
+    question: 'Do your photo booths work outdoors?',
+    answer:
+      'Yes, with a few conditions: we need a flat surface, access to power, and cover from direct sun and rain. Ask us about your outdoor venue when you book.',
+  },
+  {
+    question: 'Is an attendant included with the rental?',
+    answer:
+      'Yes — a friendly, professional on-site experience director is included with every rental to keep everything running smoothly.',
+  },
+  {
+    question: 'How do guests get their photos and videos?',
+    answer:
+      'Instantly, by text, email, or QR code. After the event, you also get access to a full online gallery of every capture.',
+  },
+  {
+    question: 'How do I book?',
+    answer:
+      "Head to our Book Now page and fill out the inquiry form, or call (404) 200-5677. We'll follow up within 24 hours.",
+  },
+  {
+    question: "What's your cancellation policy?",
+    answer:
+      'Cancellations made 14+ days in advance receive a full refund minus the deposit. Anything less is subject to partial refunds.',
+  },
+];
+
 export default function Contact() {
   return (
     <div className="pt-16">
+      <Seo
+        title="Contact Us | Atlanta Photo Booth Rental | In The Moment ATL"
+        description="Contact In The Moment ATL for Atlanta photo booth rentals. Call (404) 200-5677 or send a message — we respond within 24 hours. FAQs answered here too."
+        path="/contact"
+        jsonLd={[faqSchema(faqs)]}
+      />
       {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-br from-primary-pink/10 via-white to-purple-100">
-        <div className="container">
+      <section className="bg-gradient-to-b from-primary-pink/5 to-white">
+        <div className="container py-20 md:py-28">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.7 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <h1 className="heading-1 mb-6 text-transparent bg-clip-text bg-gradient-to-r from-primary-pink to-purple-600 font-extrabold">Contact Us</h1>
-            <p className="text-xl text-gray-700 font-light">
+            <p className="text-sm font-semibold tracking-[0.25em] uppercase text-primary-pink mb-6">
+              Get in Touch
+            </p>
+            <h1 className="heading-1 text-gray-900 mb-6">Contact Us</h1>
+            <p className="text-lg md:text-xl text-gray-600 font-light leading-relaxed">
               Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
             </p>
           </motion.div>
@@ -59,18 +143,18 @@ export default function Contact() {
       </section>
 
       {/* Contact Information */}
-      <section className="section bg-gradient-to-br from-white via-primary-pink/5 to-purple-50">
+      <section className="section pt-0">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
             {/* Contact Details */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all"
+              className="bg-white p-8 md:p-10 rounded-2xl shadow-soft"
             >
-              <h2 className="heading-2 mb-8 text-primary-pink font-bold">Get in Touch</h2>
+              <h2 className="heading-3 text-gray-900 mb-8">Get in Touch</h2>
               <div className="space-y-6">
                 <div>
                   <h3 className="text-lg font-semibold mb-2">Email</h3>
@@ -102,6 +186,14 @@ export default function Contact() {
                 </div>
 
                 <div>
+                  <h3 className="text-lg font-semibold mb-2">Service Area</h3>
+                  <p className="text-gray-700">
+                    Atlanta & the entire metro area — Buckhead, Midtown, Decatur, Marietta,
+                    Sandy Springs, Alpharetta, McDonough, and beyond.
+                  </p>
+                </div>
+
+                <div>
                   <h3 className="text-lg font-semibold mb-4">Follow Us</h3>
                   <div className="flex space-x-6">
                     {socialLinks.map((item) => (
@@ -121,11 +213,11 @@ export default function Contact() {
 
             {/* Map */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
               viewport={{ once: true }}
-              className="rounded-2xl overflow-hidden shadow-xl"
+              className="rounded-2xl overflow-hidden shadow-soft"
             >
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3313.986073964479!2d-84.3880!3d33.7490!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f5048e3e8e8e8f%3A0x8e8e8e8e8e8e8e8e!2sAtlanta%2C%20GA!5e0!3m2!1sen!2sus!4v1680000000000!5m2!1sen!2sus"
@@ -135,7 +227,7 @@ export default function Contact() {
                 allowFullScreen={true}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Metro Atlanta Map"
+                title="Metro Atlanta photo booth service area map"
               />
             </motion.div>
           </div>
@@ -150,109 +242,35 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center mb-16"
+            className="max-w-2xl mx-auto text-center mb-16"
           >
-            <h2 className="heading-2 mb-4">Frequently Asked Questions</h2>
-            <p className="text-xl text-gray-600">
-              Everything you need to know about our services
+            <p className="text-sm font-semibold tracking-[0.25em] uppercase text-primary-pink mb-4">
+              FAQ
+            </p>
+            <h2 className="heading-2 text-gray-900 mb-4">Frequently Asked Questions</h2>
+            <p className="text-lg text-gray-600 font-light">
+              Everything you need to know about our Atlanta photo booth rentals
             </p>
           </motion.div>
           <div className="max-w-4xl mx-auto">
-            <div className="space-y-8">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 shadow-soft"
-              >
-                <h3 className="text-xl font-bold mb-4">What's included in a booth rental?</h3>
-                <p className="text-gray-600 text-lg">
-                  Each rental includes delivery, setup, an onsite attendant, unlimited photos/videos, custom overlays, a digital gallery, and instant sharing features. Our 360 booth also comes with lighting and a red carpet.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 shadow-soft"
-              >
-                <h3 className="text-xl font-bold mb-4">How much does it cost?</h3>
-                <p className="text-gray-600 text-lg">
-                  Pricing depends on the booth type, event duration, and any add-ons. Packages typically range from $300–$800+. Reach out for a custom quote.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 shadow-soft"
-              >
-                <h3 className="text-xl font-bold mb-4">How early do you arrive before the event?</h3>
-                <p className="text-gray-600 text-lg">
-                  We typically arrive 60–90 minutes early to set up and test equipment. We'll coordinate exact timing with your venue.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 shadow-soft"
-              >
-                <h3 className="text-xl font-bold mb-4">What other rentals do you offer?</h3>
-                <p className="text-gray-600 text-lg">
-                  We also rent out throne chairs, balloon garlands, and marquee letters. Bundle them with a booth for a discount.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 shadow-soft"
-              >
-                <h3 className="text-xl font-bold mb-4">Where do you deliver?</h3>
-                <p className="text-gray-600 text-lg">
-                  We're based in Atlanta and service surrounding areas. Travel fees may apply outside a 30-mile radius.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 shadow-soft"
-              >
-                <h3 className="text-xl font-bold mb-4">How do I book?</h3>
-                <p className="text-gray-600 text-lg">
-                  Head to our Book Now page and fill out the inquiry form. We'll follow up within 24 hours.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.6 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 shadow-soft"
-              >
-                <h3 className="text-xl font-bold mb-4">What's your cancellation policy?</h3>
-                <p className="text-gray-600 text-lg">
-                  Cancellations made 14+ days in advance receive a full refund (minus the deposit). Anything less is subject to partial refunds.
-                </p>
-              </motion.div>
+            <div className="space-y-6">
+              {faqs.map((faq, index) => (
+                <motion.div
+                  key={faq.question}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.3) }}
+                  viewport={{ once: true }}
+                  className="bg-white rounded-2xl p-8 shadow-soft"
+                >
+                  <h3 className="text-xl font-display font-bold text-gray-900 mb-3">{faq.question}</h3>
+                  <p className="text-gray-600 font-light leading-relaxed">{faq.answer}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
       </section>
     </div>
   );
-} 
+}
