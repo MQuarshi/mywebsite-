@@ -1,55 +1,55 @@
 export const galleryItems = [
   {
     id: 110,
-    image: '/images/gallery/grad-5.jpg',
+    image: '/images/gallery/grad-5.webp',
     title: 'Graduation Party',
     category: 'Graduation',
   },
   {
     id: 111,
-    image: '/images/gallery/grad-2.jpg',
+    image: '/images/gallery/grad-2.webp',
     title: 'Graduation Party',
     category: 'Graduation',
   },
   {
     id: 112,
-    image: '/images/gallery/birthday-5.jpg',
+    image: '/images/gallery/birthday-5.webp',
     title: 'Birthday Party',
     category: 'Birthday',
   },
   {
     id: 1,
-    image: '/images/gallery/wedding-4.jpg',
+    image: '/images/gallery/wedding-4.webp',
     title: 'Wedding Celebration',
     category: 'Wedding'
   },
   {
     id: 2,
-    image: '/images/gallery/corporate-1.jpg',
+    image: '/images/gallery/corporate-1.webp',
     title: 'Corporate Event',
     category: 'Corporate'
   },
   {
     id: 3,
-    image: '/images/gallery/birthday-1.jpg',
+    image: '/images/gallery/birthday-1.webp',
     title: 'Birthday Party',
     category: 'Birthday'
   },
   {
     id: 4,
-    image: '/images/gallery/grad-3.jpg',
+    image: '/images/gallery/grad-3.webp',
     title: 'Graduation Party',
     category: 'Graduation'
   },
   {
     id: 5,
-    image: '/images/gallery/babyshower-1.jpg',
+    image: '/images/gallery/babyshower-1.webp',
     title: 'Baby Shower',
     category: 'Baby Shower'
   },
   {
     id: 6,
-    image: '/images/gallery/anniver.jpg',
+    image: '/images/gallery/anniver.webp',
     title: 'Anniversary Party',
     category: 'Anniversary'
   },
@@ -69,7 +69,7 @@ export const galleryItems = [
   },
   {
     id: 102,
-    image: '/images/gallery/wedding-3.jpg',
+    image: '/images/gallery/wedding-3.webp',
     title: 'Elegant Atlanta Wedding',
     category: 'Wedding'
   },
@@ -96,19 +96,19 @@ export const galleryItems = [
   },
   {
     id: 107,
-    image: '/images/gallery/grad-4.jpeg',
+    image: '/images/gallery/grad-4.webp',
     title: 'Graduation Celebration',
     category: 'Graduation',
   },
   {
     id: 108,
-    image: '/images/gallery/birthday-4.png',
+    image: '/images/gallery/birthday-4.webp',
     title: 'Birthday Bash',
     category: 'Birthday',
   },
   {
     id: 109,
-    image: '/images/gallery/birthday-3.png',
+    image: '/images/gallery/birthday-3.webp',
     title: 'Birthday Fun',
     category: 'Birthday',
   },

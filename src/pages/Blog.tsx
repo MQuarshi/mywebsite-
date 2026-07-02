@@ -6,7 +6,7 @@ const articles = [
   {
     title: "Why the 360 Booth is Atlanta's Hottest Event Trend",
     slug: "360-booth-atlanta-trend",
-    image: "/images/blog/DSC03232.jpg",
+    image: "/images/blog/DSC03232.webp",
   },
   {
     title: "5 Things to Know Before Renting a Photo Booth",

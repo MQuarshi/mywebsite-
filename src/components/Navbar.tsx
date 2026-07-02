@@ -22,7 +22,7 @@ export default function Navbar() {
           <div className="flex lg:flex-1">
             <Link to="/" className="flex items-center space-x-3 -m-1.5 p-1.5">
               <img
-                src="/images/logo.png"
+                src="/images/logo.webp"
                 alt="In The Moment Logo"
                 className="h-10 w-10 object-contain"
               />
@@ -68,7 +68,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center space-x-3 -m-1.5 p-1.5">
               <img
-                src="/images/logo.png"
+                src="/images/logo.webp"
                 alt="In The Moment Logo"
                 className="h-10 w-10 object-contain"
               />

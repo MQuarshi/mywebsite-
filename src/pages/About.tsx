@@ -73,14 +73,14 @@ const About: React.FC = () => {
             <motion.div {...fadeUp} className="relative mb-8 lg:mb-0">
               <div className="aspect-w-4 aspect-h-5 overflow-hidden rounded-2xl shadow-soft">
                 <img
-                  src="/images/about-story.png"
+                  src="/images/about-story.webp"
                   alt="In The Moment team and story"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="absolute -bottom-8 -right-4 md:-right-8 w-1/2 overflow-hidden rounded-2xl shadow-lg border-4 border-white hidden sm:block">
                 <img
-                  src="/images/about-story2.jpg"
+                  src="/images/about-story2.webp"
                   alt="In The Moment event setup"
                   className="w-full h-full object-cover"
                 />

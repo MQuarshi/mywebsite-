@@ -38,25 +38,25 @@ const services = [
   {
     title: '360° Video Booth',
     description: 'Create viral content',
-    image: '/images/services/360-booth.png',
+    image: '/images/services/360-booth.webp',
     href: '/360-photo-booth-rental-atlanta',
   },
   {
     title: 'Selfie Photo Booth',
     description: 'Classic meets modern',
-    image: '/images/services/selfie-booth.png',
+    image: '/images/services/selfie-booth.webp',
     href: '/selfie-photo-booth-rental-atlanta',
   },
   {
     title: 'Deluxe Selfie Booth',
     description: 'Premium experience with props',
-    image: '/images/services/deluxe selfie booth.png',
+    image: '/images/services/deluxe selfie booth.webp',
     href: '/dslr-photo-booth-rental-atlanta',
   },
   {
     title: 'Event Rentals',
     description: 'Balloon art, throne chairs, marquee letters & more',
-    image: '/images/services/event-rentals.png',
+    image: '/images/services/event-rentals.webp',
     href: '/services#event-rentals',
   },
 ];
@@ -119,7 +119,7 @@ export default function Home() {
       <section
         className="relative py-32 md:py-44 flex items-center justify-center overflow-hidden"
         style={{
-          backgroundImage: "url('/images/banner.png')",
+          backgroundImage: "url('/images/banner.webp')",
           backgroundSize: 'cover',
           backgroundPosition: 'center 40%',
           backgroundRepeat: 'no-repeat',

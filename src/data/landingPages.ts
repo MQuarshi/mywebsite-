@@ -27,7 +27,7 @@ export const landingPages: LandingPage[] = [
       "The 360 photo booth is the most requested photo booth experience in Atlanta right now — and for good reason. Guests step onto a platform while a camera arm sweeps around them, capturing cinematic slow-motion video from every angle. The result is scroll-stopping content your guests will share the moment it hits their phones.",
       "Our Atlanta 360 booth rental includes everything: delivery, setup, breakdown, professional LED lighting, trendy props, custom branded overlays, and a friendly on-site experience director who keeps the line moving and the energy high.",
     ],
-    image: '/images/services/360-booth.png',
+    image: '/images/services/360-booth.webp',
     imageAlt: '360 photo booth rental in Atlanta with LED lighting and platform',
     serviceName: '360 Photo Booth Rental',
     sections: [
@@ -76,7 +76,7 @@ export const landingPages: LandingPage[] = [
       "Classic photo booth fun with a sleek, modern twist. Our Atlanta selfie booth is an open-air setup with a high-resolution iPad capture system, flattering LED lighting, and instant digital delivery — no bulky enclosed box, just beautiful photos and GIFs your guests will actually keep.",
       "Every selfie booth rental includes delivery, setup, and breakdown anywhere in metro Atlanta, plus custom overlays that match your event theme, trendy props, and a live online gallery so nobody misses a moment.",
     ],
-    image: '/images/services/selfie-booth.png',
+    image: '/images/services/selfie-booth.webp',
     imageAlt: 'Open-air selfie photo booth rental in Atlanta with ring light',
     serviceName: 'Selfie Photo Booth Rental',
     sections: [
@@ -125,7 +125,7 @@ export const landingPages: LandingPage[] = [
       "When photo quality matters most, our deluxe DSLR photo booth delivers studio-grade results. Professional camera, professional lighting, and crisp, print-worthy images that look like they came from a photographer — because the technology is the same.",
       "This is our premium booth experience: enhanced props, custom backdrops, professional lighting, and an on-site experience director, all included with delivery and setup anywhere in the Atlanta metro area.",
     ],
-    image: '/images/services/deluxe selfie booth.png',
+    image: '/images/services/deluxe selfie booth.webp',
     imageAlt: 'Deluxe DSLR photo booth rental in Atlanta with professional lighting',
     serviceName: 'DSLR Photo Booth Rental',
     sections: [
@@ -174,7 +174,7 @@ export const landingPages: LandingPage[] = [
       "Your wedding photographer captures the ceremony — a photo booth captures the party. From cocktail hour selfies to slow-motion 360 videos on the dance floor, our wedding photo booth rentals give your guests an experience they'll rave about and give you a gallery of candid memories you'll treasure.",
       "We serve weddings across metro Atlanta — Buckhead ballrooms, Marietta barns, Decatur gardens, and everywhere in between — with elegant setups that complement your décor, not clash with it.",
     ],
-    image: '/images/gallery/wedding-3.jpg',
+    image: '/images/gallery/wedding-3.webp',
     imageAlt: 'Bride and groom posing with a luxury photo booth at an Atlanta wedding reception',
     serviceName: 'Wedding Photo Booth Rental',
     sections: [
@@ -223,7 +223,7 @@ export const landingPages: LandingPage[] = [
       "Give your team, clients, or customers an experience worth posting. Our corporate photo booth rentals bring polished, fully branded photo and 360 video experiences to Atlanta holiday parties, galas, product launches, trade shows, and brand activations.",
       "Every photo, GIF, and video carries your logo and campaign branding — turning every guest share into organic reach for your company. Setup is professional, on time, and completely handled by our team.",
     ],
-    image: '/images/gallery/corporate-1.jpg',
+    image: '/images/gallery/corporate-1.webp',
     imageAlt: 'Branded corporate photo booth at an Atlanta company event',
     serviceName: 'Corporate Event Photo Booth Rental',
     sections: [
@@ -257,6 +257,202 @@ export const landingPages: LandingPage[] = [
         question: 'Is the booth good for employee holiday parties?',
         answer:
           'It is one of our most popular corporate bookings — the 360 booth and selfie booth are both holiday party favorites that get every department mingling and laughing together.',
+      },
+    ],
+  },
+  {
+    path: '/birthday-photo-booth-atlanta',
+    metaTitle: 'Birthday Party Photo Booth Rental Atlanta | In The Moment ATL',
+    metaDescription:
+      'Birthday photo booth rentals in Atlanta for milestone birthdays, sweet 16s & kids’ parties. Custom themed overlays, props & instant sharing. Book your date today!',
+    eyebrow: 'Birthdays & Sweet 16s',
+    h1: 'Birthday Photo Booth',
+    h1Accent: 'Rentals in Atlanta',
+    intro: [
+      "Whether it's a first birthday, a sweet 16, or a golden 50th, a photo booth turns a birthday party into an event. Guests entertain themselves, the guest of honor gets a gallery full of candid memories, and everyone leaves with photos they'll actually keep.",
+      "We match the booth to your theme — custom overlays with the birthday name and age, backdrops in your party colors, and props that fit everything from princess parties to all-black affairs. Delivery, setup, and an attendant are always included.",
+    ],
+    image: '/images/gallery/birthday-1.webp',
+    imageAlt: 'Family celebrating a 50th birthday with a gold themed photo booth in Atlanta',
+    serviceName: 'Birthday Party Photo Booth Rental',
+    sections: [
+      {
+        heading: 'Every Milestone Deserves a Photo Moment',
+        text: "Sweet 16s and quinceañeras love the 360 booth's viral videos. Milestone birthdays — 30th, 40th, 50th and beyond — shine with elegant themed overlays and glam setups. Kids' parties get fun props and instant prints of pure joy. Whatever the age, we've built a booth experience around it.",
+      },
+      {
+        heading: 'Easy for the Host, Unforgettable for Guests',
+        text: "You're already planning food, décor, and a guest list — the booth is the one thing you won't have to think about. We arrive early, set up quietly, run the booth all party long, and send you the full gallery afterward. Add a balloon garland or marquee numbers to complete the look.",
+      },
+    ],
+    features: [
+      { title: 'Custom Themed Overlays', desc: 'Name, age, and party theme on every photo.' },
+      { title: 'All Ages Welcome', desc: 'From kids’ parties to 50th birthday galas.' },
+      { title: 'Party-Ready Props', desc: 'Props matched to your theme and colors.' },
+      { title: 'Instant Sharing', desc: 'Photos and videos texted on the spot.' },
+    ],
+    faqs: [
+      {
+        question: 'How much does a birthday party photo booth cost in Atlanta?',
+        answer:
+          'Birthday photo booth rentals in Atlanta typically start around $300 and vary by booth type, hours, and add-ons like balloon garlands or marquee numbers. Contact In The Moment ATL for a custom quote.',
+      },
+      {
+        question: 'Can the photo booth match my party theme?',
+        answer:
+          'Yes — custom overlays with the guest of honor’s name, age, and colors are included, and we can coordinate backdrops and props to match any theme.',
+      },
+      {
+        question: 'Is the 360 booth good for a sweet 16?',
+        answer:
+          'The 360 booth is our most requested rental for sweet 16s — teens love the slow-motion videos, and everything is shareable to social media instantly.',
+      },
+    ],
+  },
+  {
+    path: '/graduation-photo-booth-atlanta',
+    metaTitle: 'Graduation Photo Booth Rental Atlanta | In The Moment ATL',
+    metaDescription:
+      'Graduation party photo booth rentals in Atlanta. Custom school-color overlays, caps-and-gowns props & instant sharing for high school & college grads. Book now!',
+    eyebrow: 'Graduations & School Events',
+    h1: 'Graduation Photo Booth',
+    h1Accent: 'Rentals in Atlanta',
+    intro: [
+      "They earned the diploma — give them the party to match. A graduation photo booth captures the pride, the friends, and the family all in one place, with keepsake photos the whole crowd can take home.",
+      "We customize everything to your graduate: school colors, class year, name overlays, and congratulations backdrops. From high school graduations in Marietta to college celebrations near the Atlanta University Center, we've celebrated with grads all over the metro.",
+    ],
+    image: '/images/gallery/grad-2.webp',
+    imageAlt: 'Friends celebrating at an Atlanta graduation party photo booth with congratulations overlay',
+    serviceName: 'Graduation Party Photo Booth Rental',
+    sections: [
+      {
+        heading: 'Perfect for Grad Parties, Proms & School Events',
+        text: "Beyond graduation parties, our booths are a hit at proms, homecomings, senior nights, and school fundraisers. Schools love the instant digital delivery — every student leaves with their photos, and there's nothing to print or lose.",
+      },
+      {
+        heading: 'A Keepsake for the Whole Family',
+        text: "Graduation brings everyone together — grandparents, cousins, teammates, lifelong friends. The booth gets them all in the frame. After the party, you'll have a full online gallery: one more thing to be proud of from a day full of them.",
+      },
+    ],
+    features: [
+      { title: 'School Colors & Class Year', desc: 'Overlays customized to your graduate.' },
+      { title: 'Grad-Themed Props', desc: 'Caps, diplomas, and congratulations signs.' },
+      { title: 'School Event Ready', desc: 'Proms, homecomings, and senior nights too.' },
+      { title: 'Full Online Gallery', desc: 'Every photo delivered after the party.' },
+    ],
+    faqs: [
+      {
+        question: 'Do you do photo booths for school events like prom and homecoming?',
+        answer:
+          'Yes — we serve proms, homecomings, senior nights, and school fundraisers across metro Atlanta, with school-appropriate props and instant digital delivery for students.',
+      },
+      {
+        question: 'Can the overlay show our school colors and class year?',
+        answer:
+          'Absolutely. Custom overlays with school colors, the class year, and your graduate’s name are included with every graduation rental.',
+      },
+      {
+        question: 'When should I book for graduation season?',
+        answer:
+          'Graduation season in Atlanta (April–June) books up fast. We recommend reserving your date 6–8 weeks ahead, especially for May weekends.',
+      },
+    ],
+  },
+  {
+    path: '/quinceanera-photo-booth-atlanta',
+    metaTitle: 'Quinceañera Photo Booth Rental Atlanta | In The Moment ATL',
+    metaDescription:
+      'Quinceañera photo booth rentals in Atlanta. 360 video booth, elegant overlays with her name & theme colors, props & instant sharing. Reserva tu fecha hoy!',
+    eyebrow: 'Quinceañeras',
+    h1: 'Quinceañera Photo Booth',
+    h1Accent: 'Rentals in Atlanta',
+    intro: [
+      "A quinceañera is once in a lifetime — fifteen years in the making. Our photo booths give the birthday girl and her court a glamorous photo moment, and give every guest a keepsake from a night the whole family will remember.",
+      "We design the experience around her: overlays with her name and theme colors, elegant backdrops that complement the décor, and the 360 booth for slow-motion videos of the court in full formalwear. Delivery, setup, and a friendly attendant are always included.",
+    ],
+    image: '/images/gallery/birthday-4.webp',
+    imageAlt: 'Teens celebrating on a 360 photo booth platform at an Atlanta party',
+    serviceName: 'Quinceañera Photo Booth Rental',
+    sections: [
+      {
+        heading: 'Glamour for Her, Fun for Everyone',
+        text: "The 360 booth is the showstopper — imagine the birthday girl in her dress, captured in cinematic slow motion with her damas and chambelanes around her. The selfie booth keeps the rest of the party entertained all night, from the little cousins to the abuelos.",
+      },
+      {
+        heading: 'Serving Quinceañeras Across Metro Atlanta',
+        text: "From ballrooms in Duluth and Lawrenceville to event halls in Marietta, Smyrna, and Jonesboro, we've brought the photo booth experience to quinceañeras all over the Atlanta area. Pair the booth with our throne chair for the ultimate birthday-girl photo moment.",
+      },
+    ],
+    features: [
+      { title: 'Her Name, Her Theme', desc: 'Elegant overlays in her exact colors.' },
+      { title: '360 Booth Showstopper', desc: 'Slow-motion videos of the court in formalwear.' },
+      { title: 'Throne Chair Add-On', desc: 'A royal photo moment for the birthday girl.' },
+      { title: 'Fun for All Ages', desc: 'Props and modes the whole family enjoys.' },
+    ],
+    faqs: [
+      {
+        question: 'Can the photo booth match my quinceañera theme and colors?',
+        answer:
+          'Yes — custom overlays with her name and exact theme colors are included, and we can coordinate backdrops and props to match your décor, from butterflies to Paris to charro themes.',
+      },
+      {
+        question: 'Is the 360 booth or selfie booth better for a quinceañera?',
+        answer:
+          'Many families book both: the 360 booth for the glamorous slow-motion videos of the birthday girl and her court, and the selfie booth to keep guests of all ages entertained through the night.',
+      },
+      {
+        question: 'Do you offer quinceañera packages with throne chairs or balloon garlands?',
+        answer:
+          'Yes — bundle the photo booth with our throne chair, balloon garlands, or marquee letters for a discount. Ask for a package quote when you book.',
+      },
+    ],
+  },
+  {
+    path: '/holiday-party-photo-booth-atlanta',
+    metaTitle: 'Holiday Party Photo Booth Rental Atlanta | In The Moment ATL',
+    metaDescription:
+      'Holiday party photo booth rentals in Atlanta for company parties, Christmas celebrations & NYE. Festive overlays, props & instant sharing. Dates fill fast — book early!',
+    eyebrow: 'Holiday Parties',
+    h1: 'Holiday Party Photo Booth',
+    h1Accent: 'Rentals in Atlanta',
+    intro: [
+      "Holiday parties are the one night the whole crew celebrates together — capture it. From company Christmas parties to Friendsgiving, NYE countdowns to Juneteenth celebrations, a photo booth turns a good party into the one everybody talks about all year.",
+      "Festive overlays, seasonal props, and backdrops that match the occasion are all included, along with delivery, setup, and an on-site attendant. For corporate holiday parties, we add your company logo to every photo and video.",
+    ],
+    image: '/images/banner.webp',
+    imageAlt: 'Guests posing with props at an Atlanta holiday party photo booth',
+    serviceName: 'Holiday Party Photo Booth Rental',
+    sections: [
+      {
+        heading: 'Company Parties, Family Gatherings & NYE',
+        text: "December dates are our busiest of the year — office parties in Midtown, family celebrations in Decatur, New Year's Eve events across the metro. The 360 booth's slow-motion confetti moments and the selfie booth's instant holiday cards are both crowd favorites.",
+      },
+      {
+        heading: 'Book Early — December Fills Fast',
+        text: "Holiday weekends in Atlanta book out 2–3 months in advance. If you're planning a company party or a big family gathering, lock in your date by early fall to get your first choice of booth and time slot.",
+      },
+    ],
+    features: [
+      { title: 'Festive Overlays & Props', desc: 'Christmas, NYE, and seasonal themes included.' },
+      { title: 'Company Logo Branding', desc: 'Your brand on every corporate party photo.' },
+      { title: 'Indoor-Venue Friendly', desc: 'Compact setups for offices and event halls.' },
+      { title: 'Instant Holiday Cards', desc: 'Guests text photos home before the night ends.' },
+    ],
+    faqs: [
+      {
+        question: 'How early should I book a holiday party photo booth in Atlanta?',
+        answer:
+          'December dates book out 2–3 months ahead. Reserve by September or October for the best choice of dates, especially for Friday and Saturday company parties.',
+      },
+      {
+        question: 'Do you have holiday-themed props and backdrops?',
+        answer:
+          'Yes — festive props and seasonal overlay designs are included, from Christmas and Hanukkah themes to New Year’s Eve glam, and we can match your party’s specific theme.',
+      },
+      {
+        question: 'Can you do a New Year’s Eve party?',
+        answer:
+          'Absolutely — NYE is one of our favorite nights of the year. Book early, as we take a limited number of New Year’s Eve events.',
       },
     ],
   },

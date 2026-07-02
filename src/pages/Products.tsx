@@ -5,7 +5,7 @@ const products = [
   {
     title: 'Photobooth E-book',
     description: 'Start your own profitable photo booth business with this beginner-friendly e-book packed with everything you need to launch with confidence. Learn about business setup, marketing, equipment, pricing, operations, and scaling.',
-    image: '/images/products/ebook-cover.png',
+    image: '/images/products/ebook-cover.webp',
     cta: 'Buy Now',
     price: 10.99,
     type: 'digital',
@@ -14,7 +14,7 @@ const products = [
   {
     title: 'Digital Photobooth Props Pack',
     description: 'A downloadable bundle of fun, themed digital props for your virtual or in-person photo booth. Includes PNGs for easy printing or digital use.',
-    image: '/images/digital-prop.png',
+    image: '/images/digital-prop.webp',
     cta: 'Shop Digital Props',
     price: 19.99,
     type: 'digital',

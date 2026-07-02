@@ -8,7 +8,7 @@ export const SITE = {
   phoneDisplay: '(404) 200-5677',
   email: 'qmekaila@gmail.com',
   logo: 'https://www.inmomentphoto.com/images/logo.png',
-  defaultImage: 'https://www.inmomentphoto.com/images/banner.png',
+  defaultImage: 'https://www.inmomentphoto.com/images/og-image.jpg',
   description:
     'Luxury photo booth rentals in Atlanta, GA. 360 video booths, selfie booths, and event rentals for weddings, corporate events, birthdays, and more. Delivery, setup, and an on-site attendant included.',
   social: [

@@ -55,6 +55,10 @@ const services = [
   { name: 'DSLR Photo Booth Rental Atlanta', href: '/dslr-photo-booth-rental-atlanta' },
   { name: 'Wedding Photo Booth Atlanta', href: '/wedding-photo-booth-atlanta' },
   { name: 'Corporate Photo Booth Atlanta', href: '/corporate-photo-booth-atlanta' },
+  { name: 'Birthday Photo Booth Atlanta', href: '/birthday-photo-booth-atlanta' },
+  { name: 'Graduation Photo Booth Atlanta', href: '/graduation-photo-booth-atlanta' },
+  { name: 'Quinceañera Photo Booth Atlanta', href: '/quinceanera-photo-booth-atlanta' },
+  { name: 'Holiday Party Photo Booth Atlanta', href: '/holiday-party-photo-booth-atlanta' },
   { name: 'Atlanta Event Rentals', href: '/services' },
 ];
 
@@ -66,7 +70,7 @@ export default function Footer() {
           {/* Brand + contact */}
           <div>
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="In The Moment ATL photo booth rental logo"
               className="h-12 w-12 object-contain mb-4"
             />

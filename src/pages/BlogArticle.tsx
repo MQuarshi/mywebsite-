@@ -8,7 +8,7 @@ const articles = [
     slug: "360-booth-atlanta-trend",
     title: "Why the 360 Booth is Atlanta's Hottest Event Trend",
     description: "Discover why the 360 video booth is taking over Atlanta weddings, parties & corporate events — how it works and why guests love it.",
-    image: "/images/blog/DSC03232.jpg",
+    image: "/images/blog/DSC03232.webp",
     content: (
       <>
         <p className="mb-6">The 360 video booth is taking Atlanta events by storm! Unlike traditional photo booths, the 360 booth captures a dynamic, slow-motion video of guests from every angle, creating share-worthy content that goes viral on social media. Whether it's a wedding, corporate gala, or birthday bash, the 360 booth adds a wow factor that guests love.</p>

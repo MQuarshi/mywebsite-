@@ -7,19 +7,19 @@ const photoBooths = [
   {
     title: '360° Video Booth',
     description: 'Capture every angle with our immersive 360-degree video booth. Perfect for creating viral social media content and unique event memories.',
-    image: '/images/services/360-booth.png',
+    image: '/images/services/360-booth.webp',
     href: '/360-photo-booth-rental-atlanta',
   },
   {
     title: 'Selfie Photo Booth',
     description: 'Classic photo booth experience with a modern twist. High-quality prints and digital copies for all your guests.',
-    image: '/images/services/selfie-booth.png',
+    image: '/images/services/selfie-booth.webp',
     href: '/selfie-photo-booth-rental-atlanta',
   },
   {
     title: 'Deluxe Selfie Booth',
     description: 'Take your photo booth experience to the next level with our premium deluxe package. Includes enhanced props, custom backdrops, and professional lighting.',
-    image: '/images/services/deluxe selfie booth.png',
+    image: '/images/services/deluxe selfie booth.webp',
     href: '/dslr-photo-booth-rental-atlanta',
   }
 ];
@@ -167,7 +167,7 @@ export default function Services() {
               className="relative h-[400px] lg:h-[500px] rounded-2xl overflow-hidden shadow-soft"
             >
               <img
-                src="/images/services/event-rentals.png"
+                src="/images/services/event-rentals.webp"
                 alt="Atlanta event rentals showcase"
                 className="w-full h-full object-cover"
               />
