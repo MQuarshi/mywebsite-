@@ -10,6 +10,7 @@ import Contact from './pages/Contact';
 import Blog from './pages/Blog';
 import BlogArticle from './pages/BlogArticle';
 import Products from './pages/Products';
+import OrderBanner from './pages/OrderBanner';
 import ServiceLanding from './pages/ServiceLanding';
 import { landingPages } from './data/landingPages';
 
@@ -25,6 +26,7 @@ function App() {
             <Route path="/services" element={<Services />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/products" element={<Products />} />
+            <Route path="/order-banner" element={<OrderBanner />} />
             <Route path="/book-now" element={<BookNow />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/blog" element={<Blog />} />

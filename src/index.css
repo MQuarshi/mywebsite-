@@ -6,42 +6,88 @@
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
     @apply text-gray-900 bg-white;
+  }
+
+  ::selection {
+    @apply bg-primary-pink/30;
   }
 }
 
 @layer components {
   .btn {
-    @apply px-6 py-3 rounded-xl font-medium transition-all duration-300 transform hover:scale-105;
+    @apply px-6 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105;
   }
-  
+
   .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl bg-primary-pink text-white font-semibold shadow-soft hover:shadow-lg transition-all duration-300 hover:scale-105;
+    @apply inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-gradient-to-r from-primary-pink to-purple-500 text-white font-semibold shadow-glow hover:shadow-glow-lg transition-all duration-300 hover:scale-105;
   }
-  
+
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white text-primary-pink font-semibold shadow-soft hover:shadow-lg transition-all duration-300 hover:scale-105 border-2 border-primary-pink;
+    @apply inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/90 backdrop-blur text-ink font-semibold shadow-soft hover:shadow-lg transition-all duration-300 hover:scale-105 border border-primary-pink/30 hover:border-primary-pink;
   }
-  
+
   .container {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
-  
+
   .section {
     @apply py-section;
   }
-  
+
   .heading-1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-tight;
+    @apply text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-[1.05] tracking-tight;
   }
-  
+
   .heading-2 {
     @apply text-3xl md:text-4xl lg:text-5xl font-display font-bold leading-tight;
   }
-  
+
   .heading-3 {
     @apply text-2xl md:text-3xl font-display font-bold leading-tight;
   }
-} 
+
+  .eyebrow {
+    @apply text-sm font-semibold tracking-[0.25em] uppercase text-primary-pink;
+  }
+
+  /* Light page hero with soft floating color blobs */
+  .page-hero {
+    @apply relative overflow-hidden bg-gradient-to-b from-blush via-blush/60 to-white;
+  }
+
+  .page-hero::before {
+    content: '';
+    @apply absolute -top-24 -left-24 w-96 h-96 rounded-full pointer-events-none;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.22), transparent 65%);
+  }
+
+  .page-hero::after {
+    content: '';
+    @apply absolute -bottom-32 -right-24 w-[28rem] h-[28rem] rounded-full pointer-events-none;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.16), transparent 65%);
+  }
+
+  /* Dark glam panel for CTAs and feature sections */
+  .glam-panel {
+    @apply relative overflow-hidden bg-ink text-white;
+  }
+
+  .glam-panel::before {
+    content: '';
+    @apply absolute -top-32 -right-24 w-[30rem] h-[30rem] rounded-full pointer-events-none;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.28), transparent 65%);
+  }
+
+  .glam-panel::after {
+    content: '';
+    @apply absolute -bottom-40 -left-32 w-[30rem] h-[30rem] rounded-full pointer-events-none;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.25), transparent 65%);
+  }
+
+  .card-glow {
+    @apply bg-white rounded-2xl shadow-soft transition-all duration-300 hover:shadow-glow hover:-translate-y-1.5;
+  }
+}

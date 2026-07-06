@@ -7,6 +7,7 @@ const navigation = {
     { name: 'Services', href: '/services' },
     { name: 'Gallery', href: '/gallery' },
     { name: 'Products', href: '/products' },
+    { name: 'Order Banner', href: '/order-banner' },
     { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
   ],

@@ -8,6 +8,7 @@ const navigation = [
   { name: 'Services', href: '/services' },
   { name: 'Gallery', href: '/gallery' },
   { name: 'Products', href: '/products' },
+  { name: 'Order Banner', href: '/order-banner' },
   { name: 'Blog', href: '/blog' },
   { name: 'Contact', href: '/contact' },
 ];
@@ -39,7 +40,7 @@ export default function Navbar() {
               <Bars3Icon className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
-          <div className="hidden lg:flex lg:gap-x-12">
+          <div className="hidden lg:flex lg:gap-x-7">
             {navigation.map((item) => (
               <Link
                 key={item.name}

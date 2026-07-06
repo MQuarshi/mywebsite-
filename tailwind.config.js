@@ -11,6 +11,9 @@ export default {
           pink: '#FF69B4',
           gold: '#FFD700',
         },
+        ink: '#17101F',
+        'ink-light': '#241832',
+        blush: '#FFF1F7',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
@@ -22,6 +25,8 @@ export default {
       },
       boxShadow: {
         'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
+        'glow': '0 10px 40px -10px rgba(255, 105, 180, 0.5)',
+        'glow-lg': '0 20px 60px -15px rgba(255, 105, 180, 0.4)',
       },
       container: {
         center: true,
@@ -38,11 +43,21 @@ export default {
       },
       animation: {
         'gradient-x': 'gradient-x 15s ease infinite',
+        'marquee': 'marquee 32s linear infinite',
+        'float': 'float 7s ease-in-out infinite',
       },
       keyframes: {
         'gradient-x': {
           '0%, 100%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
+        },
+        'marquee': {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        'float': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-14px)' },
         },
       },
     },
@@ -50,4 +65,4 @@ export default {
   plugins: [
     require('@tailwindcss/aspect-ratio'),
   ],
-} 
+}
