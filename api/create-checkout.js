@@ -40,7 +40,7 @@ export default async function handler(req, res) {
       form.append(`line_items[${i}][price_data][unit_amount]`, String(Math.round(l.amount * 100)));
       form.append(`line_items[${i}][price_data][product_data][name]`, l.name);
     });
-    const meta = { name: order.name, phone: order.phone, event_date: order.eventDate, booth: order.booth, fulfillment: order.fulfillment, cash_total: String(p.cash) };
+    const meta = { name: order.name, phone: order.phone, booth: order.booth, fulfillment: order.fulfillment, cash_total: String(p.cash) };
     for (const [k, v] of Object.entries(meta)) if (v) form.append(`metadata[${k}]`, String(v).slice(0, 450));
     form.append('payment_intent_data[description]', `Banner order for ${String(order.name || 'customer').slice(0, 100)}`);
 

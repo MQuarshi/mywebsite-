@@ -57,7 +57,6 @@ const fadeUp = {
   transition: { duration: 0.6 },
 };
 
-const eventTypes = ['Wedding', 'Birthday', 'Corporate', 'Graduation', 'Baby Shower', 'Brand Activation', 'Other'];
 
 const inputClass =
   'w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 shadow-sm focus:border-primary-pink focus:outline-none focus:ring-2 focus:ring-primary-pink/30 transition';
@@ -172,7 +171,6 @@ export default function OrderBanner() {
           name: String(fd.get('Name') || ''),
           email: String(fd.get('Email') || ''),
           phone: String(fd.get('Phone') || ''),
-          eventDate: String(fd.get('Event date') || ''),
           booth: String(fd.get('Photobooth type') || ''),
           copies,
           lamination: material,
@@ -330,7 +328,7 @@ export default function OrderBanner() {
               <p className="eyebrow mb-4">Place Your Order</p>
               <h2 className="heading-2 text-ink mb-6">Build Your Banner</h2>
               <p className="text-lg text-gray-600 font-light leading-relaxed mb-8">
-                Tell us the details and we'll email a proof and your exact total before charging anything.
+                Tell us the details, see your exact total as you go, and pay to reserve your spot in the next print batch.
                 Every banner is printed to order and made to fit your booth.
               </p>
               <ul className="space-y-4">
@@ -338,7 +336,7 @@ export default function OrderBanner() {
                   'Fade-resistant ink on 36 lb. bond paper',
                   'Laminate option for reuse',
                   'Same-day pickup in Atlanta',
-                  'We proof it before we print',
+                  'Proof before printing on custom designs',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <CheckCircleIcon className="h-6 w-6 text-primary-pink flex-shrink-0 mt-0.5" />
@@ -373,10 +371,6 @@ export default function OrderBanner() {
                     Phone <span className="text-gray-400 font-normal">(optional)</span>
                   </label>
                   <input id="itm-phone" type="tel" name="Phone" className={inputClass} />
-                </div>
-                <div>
-                  <label htmlFor="itm-date" className={labelClass}>Event date</label>
-                  <input id="itm-date" type="date" name="Event date" required className={inputClass} />
                 </div>
               </div>
 
@@ -525,15 +519,6 @@ export default function OrderBanner() {
                 <div className="space-y-5 rounded-xl bg-blush/60 p-5">
                   <p className="text-sm font-bold uppercase tracking-[0.15em] text-ink">Design Information</p>
                   <div>
-                    <label htmlFor="itm-eventtype" className={labelClass}>Event type</label>
-                    <select id="itm-eventtype" name="Event type" required className={inputClass}>
-                      <option value="">Select event type</option>
-                      {eventTypes.map((t) => (
-                        <option key={t} value={t}>{t}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
                     <label htmlFor="itm-theme" className={labelClass}>Theme / color scheme</label>
                     <input id="itm-theme" name="Theme / color scheme" className={inputClass} placeholder="e.g. blush & gold, black tie, tropical" />
                   </div>
@@ -613,7 +598,7 @@ export default function OrderBanner() {
               <SectionHeading>Final Approval</SectionHeading>
               <div className="space-y-3">
                 {[
-                  { name: 'Approval — proof', text: 'I understand production will not begin until I approve the proof.' },
+                  { name: 'Approval — proof', text: 'I understand that if you design my banner, production will not begin until I approve the proof.' },
                   { name: 'Approval — color', text: 'I understand colors may vary slightly from what I see on my screen.' },
                 ].map((item) => (
                   <label key={item.name} className="flex items-start gap-3 cursor-pointer">
