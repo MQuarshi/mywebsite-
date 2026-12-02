@@ -9,17 +9,21 @@ const SITE = 'https://inmomentphoto.com';
 // so nobody can edit the page and pay less.
 export function priceOrder(o) {
   const n = (v) => Math.min(Math.max(parseInt(v, 10) || 0, 0), 20);
-  let paper = n(o.paper);
-  let laminated = n(o.laminated);
-  if (paper + laminated < 1) laminated = 1;
+  const STYLE = { inside: 'Inside', outside: 'Outside' };
+  let items = Array.isArray(o.items) ? o.items.filter((it) => STYLE[it.style]).slice(0, 2) : [];
+  if (!items.length) items = [{ style: '', paper: o.paper, laminated: o.laminated }];
+  items = items.map((it) => ({ label: STYLE[it.style] ? STYLE[it.style] + ' ' : '', paper: n(it.paper), laminated: n(it.laminated) }));
+  if (items.every((it) => it.paper + it.laminated < 1)) items[0].laminated = 1;
   const custom = String(o.design || '') === 'custom';
   const ship = String(o.fulfillment || '') === 'ship';
   const rush = String(o.rush || '') === 'yes';
   const lines = [];
-  if (paper) lines.push({ name: `Paper banner x${paper}`, amount: PRICES.banner * paper });
-  if (laminated) lines.push({ name: `Laminated banner x${laminated}`, amount: (PRICES.banner + PRICES.lamination) * laminated });
+  for (const it of items) {
+    if (it.paper) lines.push({ name: `${it.label}${it.label ? 'paper' : 'Paper'} banner x${it.paper}`, amount: PRICES.banner * it.paper });
+    if (it.laminated) lines.push({ name: `${it.label}${it.label ? 'laminated' : 'Laminated'} banner x${it.laminated}`, amount: (PRICES.banner + PRICES.lamination) * it.laminated });
+  }
   if (custom) lines.push({ name: 'Graphic design', amount: PRICES.design });
-  if (ship) lines.push({ name: 'Shipping (UPS Ground)', amount: PRICES.shipping });
+  if (ship) lines.push({ name: 'Fast shipping (about 3 business days)', amount: PRICES.shipping });
   if (rush) lines.push({ name: 'Rush order', amount: PRICES.rush });
   const cash = lines.reduce((s, l) => s + l.amount, 0);
   const card = Math.round(((cash + 0.3) / 0.971) * 100) / 100; // same formula as the invoices

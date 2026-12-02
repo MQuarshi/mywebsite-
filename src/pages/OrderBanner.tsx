@@ -47,6 +47,12 @@ async function uploadToCloudinary(file: File): Promise<string> {
 const BASE_PRICE = 45; // per banner
 const DESIGN_FEE = 30; // one-time, "design it for me"
 const SHIPPING_FEE = 18; // flat, UPS Ground
+
+type BoothKey = 'inside' | 'outside';
+const BOOTHS: { key: BoothKey; short: string; value: string; label: string; img: string }[] = [
+  { key: 'inside', short: 'Inside the case', value: 'Inside-the-case (banner slides into the tower body)', label: 'Banner goes inside the case', img: '/images/booth-inside-case.png' },
+  { key: 'outside', short: 'Slides in from outside', value: 'Outside slide-in (banner slides into an external sleeve)', label: 'Banner slides in from outside', img: '/images/booth-outside-slide.png' },
+];
 const LAMINATE_FEE = 14; // per banner
 const RUSH_FEE = 35; // flat
 
@@ -77,9 +83,18 @@ export default function OrderBanner() {
   const [design, setDesign] = useState('');
   const [fulfillment, setFulfillment] = useState('');
   const [rush, setRush] = useState('');
-  const [paperCount, setPaperCount] = useState(0);
-  const [lamCount, setLamCount] = useState(1);
+  const [booths, setBooths] = useState<Record<BoothKey, boolean>>({ inside: false, outside: false });
+  const [counts, setCounts] = useState<Record<BoothKey, { paper: number; lam: number }>>({
+    inside: { paper: 0, lam: 1 },
+    outside: { paper: 0, lam: 1 },
+  });
+  const chosen = BOOTHS.filter((b) => booths[b.key]);
+  const paperCount = chosen.reduce((sum, b) => sum + counts[b.key].paper, 0);
+  const lamCount = chosen.reduce((sum, b) => sum + counts[b.key].lam, 0);
   const bannerCount = paperCount + lamCount;
+  const setCount = (key: BoothKey, field: 'paper' | 'lam', value: string) =>
+    setCounts((c) => ({ ...c, [key]: { ...c[key], [field]: Math.min(20, Math.max(0, Number(value) || 0)) } }));
+  const boothSummary = chosen.map((b) => `${b.short}: ${counts[b.key].paper} paper, ${counts[b.key].lam} laminated`).join(' / ');
   const [fileName, setFileName] = useState('');
   const [logoName, setLogoName] = useState('');
   const [inspoCount, setInspoCount] = useState(0);
@@ -123,7 +138,7 @@ export default function OrderBanner() {
   const cardTotal = Math.round(((total + 0.3) / 0.971) * 100) / 100;
 
   const priceNote = [
-    isShipping ? `includes $${SHIPPING_FEE} shipping` : fulfillment === 'pickup' ? 'no shipping, pickup' : `+ $${SHIPPING_FEE} if shipped`,
+    isShipping ? `includes $${SHIPPING_FEE} fast 3-day shipping` : fulfillment === 'pickup' ? 'no shipping, pickup' : `+ $${SHIPPING_FEE} if shipped`,
     isRush ? '· rush included' : '',
   ]
     .filter(Boolean)
@@ -132,6 +147,10 @@ export default function OrderBanner() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
+    if (chosen.length === 0) {
+      setStatus({ kind: 'err', msg: 'Choose which photobooth the banner is for.' });
+      return;
+    }
     if (bannerCount < 1) {
       setStatus({ kind: 'err', msg: 'Add at least one banner, paper or laminated.' });
       return;
@@ -176,9 +195,8 @@ export default function OrderBanner() {
           name: String(fd.get('Name') || ''),
           email: String(fd.get('Email') || ''),
           phone: String(fd.get('Phone') || ''),
-          booth: String(fd.get('Photobooth type') || ''),
-          paper: paperCount,
-          laminated: lamCount,
+          booth: boothSummary,
+          items: chosen.map((b) => ({ style: b.key, paper: counts[b.key].paper, laminated: counts[b.key].lam })),
           design,
           fulfillment,
           rush,
@@ -208,8 +226,8 @@ export default function OrderBanner() {
         setDesign('');
         setFulfillment('');
         setRush('');
-        setPaperCount(0);
-        setLamCount(1);
+        setBooths({ inside: false, outside: false });
+        setCounts({ inside: { paper: 0, lam: 1 }, outside: { paper: 0, lam: 1 } });
         setFileName('');
         setLogoName('');
         setInspoCount(0);
@@ -247,14 +265,14 @@ export default function OrderBanner() {
               <p className="text-lg text-gray-600 font-light leading-relaxed mb-8">
                 Get a custom banner for your photobooth. Send us your own artwork, or let our team design
                 one for you. Every banner is printed on premium, fade-resistant paper. Choose a laminated
-                finish if you want to reuse it. Pick it up the same day in Atlanta, or we'll ship it to you.
+                finish if you want to reuse it. Pick it up the same day in Atlanta, or get fast shipping that arrives in about 3 business days.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <a href="#order" className="btn-primary">Start Your Order</a>
                 <Link to="/contact" className="btn-secondary">Ask a Question</Link>
               </div>
               <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                {['Upload your own or we design it', 'Paper or laminated', 'Same-day pickup'].map((item) => (
+                {['Fast 3-day shipping', 'Upload your own or we design it', 'Paper or laminated', 'Same-day pickup in Atlanta'].map((item) => (
                   <li key={item} className="flex items-center gap-2 text-sm text-gray-600">
                     <CheckCircleIcon className="h-5 w-5 text-primary-pink" />
                     {item}
@@ -340,6 +358,7 @@ export default function OrderBanner() {
                 {[
                   'Fade-resistant ink on 36 lb. bond paper',
                   'Laminate option for reuse',
+                  'Fast shipping, arrives in about 3 business days',
                   'Same-day pickup in Atlanta',
                   'Proof before printing on custom designs',
                 ].map((item) => (
@@ -415,60 +434,72 @@ export default function OrderBanner() {
               {/* Booth type */}
               <SectionHeading>Your Booth</SectionHeading>
               <div>
-                <label className={labelClass}>Which photobooth do you have?</label>
+                <label className={labelClass}>Which photobooth is it for?</label>
+                <p className="-mt-1 mb-3 text-xs text-gray-400">Ordering for both styles? Select both.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {[
-                    { value: 'Inside-the-case (banner slides into the tower body)', label: 'Banner goes inside the case', img: '/images/booth-inside-case.png' },
-                    { value: 'Outside slide-in (banner slides into an external sleeve)', label: 'Banner slides in from outside', img: '/images/booth-outside-slide.png' },
-                  ].map((opt) => (
+                  {BOOTHS.map((opt) => (
                     <label
-                      key={opt.value}
+                      key={opt.key}
                       className="flex flex-col rounded-xl border border-gray-200 cursor-pointer transition hover:border-primary-pink has-[:checked]:border-primary-pink has-[:checked]:bg-primary-pink/5 overflow-hidden"
                     >
-                      {opt.img && (
-                        <img src={opt.img} alt={opt.label} className="w-full h-40 object-contain bg-gray-50 p-3" />
-                      )}
+                      <img src={opt.img} alt={opt.label} className="w-full h-40 object-contain bg-gray-50 p-3" />
                       <div className="flex items-start gap-3 p-4">
-                        <input type="radio" name="Photobooth type" value={opt.value} required className="mt-0.5 accent-primary-pink" />
+                        <input
+                          type="checkbox"
+                          checked={booths[opt.key]}
+                          onChange={(e) => setBooths((b) => ({ ...b, [opt.key]: e.target.checked }))}
+                          className="mt-0.5 h-4 w-4 accent-primary-pink"
+                        />
                         <span className="text-sm font-semibold text-ink">{opt.label}</span>
                       </div>
                     </label>
                   ))}
                 </div>
+                <input type="hidden" name="Photobooth type" value={chosen.map((b) => b.value).join(' + ')} />
               </div>
 
               {/* Print options */}
               <SectionHeading>Print Options</SectionHeading>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="itm-paper" className={labelClass}>Paper banners</label>
-                  <input
-                    id="itm-paper"
-                    type="number"
-                    name="Paper banners"
-                    min={0}
-                    max={20}
-                    value={paperCount}
-                    onChange={(e) => setPaperCount(Math.min(20, Math.max(0, Number(e.target.value) || 0)))}
-                    className={inputClass}
-                  />
-                  <p className="mt-1 text-xs text-gray-400">${BASE_PRICE} each, single use for the gig</p>
+              {chosen.length === 0 ? (
+                <p className="text-sm text-gray-400">Choose your booth above to pick how many banners you need.</p>
+              ) : (
+                <div className="space-y-4">
+                  {chosen.map((b) => (
+                    <div key={b.key} className={chosen.length > 1 ? 'rounded-xl border border-gray-100 p-4' : ''}>
+                      {chosen.length > 1 && <p className="mb-3 text-sm font-bold text-ink">{b.short}</p>}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                          <label htmlFor={`itm-paper-${b.key}`} className={labelClass}>Paper banners</label>
+                          <input
+                            id={`itm-paper-${b.key}`}
+                            type="number"
+                            min={0}
+                            max={20}
+                            value={counts[b.key].paper}
+                            onChange={(e) => setCount(b.key, 'paper', e.target.value)}
+                            className={inputClass}
+                          />
+                          <p className="mt-1 text-xs text-gray-400">${BASE_PRICE} each, single use for the gig</p>
+                        </div>
+                        <div>
+                          <label htmlFor={`itm-lam-${b.key}`} className={labelClass}>Laminated banners</label>
+                          <input
+                            id={`itm-lam-${b.key}`}
+                            type="number"
+                            min={0}
+                            max={20}
+                            value={counts[b.key].lam}
+                            onChange={(e) => setCount(b.key, 'lam', e.target.value)}
+                            className={inputClass}
+                          />
+                          <p className="mt-1 text-xs text-gray-400">${BASE_PRICE + LAMINATE_FEE} each, durable and reusable</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div>
-                  <label htmlFor="itm-lam" className={labelClass}>Laminated banners</label>
-                  <input
-                    id="itm-lam"
-                    type="number"
-                    name="Laminated banners"
-                    min={0}
-                    max={20}
-                    value={lamCount}
-                    onChange={(e) => setLamCount(Math.min(20, Math.max(0, Number(e.target.value) || 0)))}
-                    className={inputClass}
-                  />
-                  <p className="mt-1 text-xs text-gray-400">${BASE_PRICE + LAMINATE_FEE} each, durable and reusable</p>
-                </div>
-              </div>
+              )}
+              <input type="hidden" name="Banners" value={boothSummary} />
 
               {/* Design */}
               <SectionHeading>Design</SectionHeading>
@@ -590,7 +621,7 @@ export default function OrderBanner() {
                 >
                   <option value="">Choose an option</option>
                   <option value="pickup">Same-day pickup</option>
-                  <option value="ship">Ship to me (3–10 business days)</option>
+                  <option value="ship">Fast shipping (arrives in about 3 business days)</option>
                 </select>
               </div>
               {isShipping && (
