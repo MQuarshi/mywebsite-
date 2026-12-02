@@ -143,7 +143,7 @@ export default function OrderBanner() {
   const cardTotal = Math.round(((total + 0.3) / 0.971) * 100) / 100;
 
   const priceNote = [
-    isShipping ? `includes $${SHIPPING_FEE} fast 3-day shipping` : fulfillment === 'pickup' ? 'no shipping, pickup' : `+ $${SHIPPING_FEE} if shipped`,
+    isShipping ? `includes $${SHIPPING_FEE} fast 3 to 5 day shipping` : fulfillment === 'pickup' ? 'no shipping, pickup' : `+ $${SHIPPING_FEE} if shipped`,
     isRush ? '· rush included' : '',
   ]
     .filter(Boolean)
@@ -270,14 +270,14 @@ export default function OrderBanner() {
               <p className="text-lg text-gray-600 font-light leading-relaxed mb-8">
                 Get a custom banner for your photobooth. Send us your own artwork, or let our team design
                 one for you. Every banner is printed on premium, fade-resistant paper. Choose a laminated
-                finish if you want to reuse it. Pick it up the same day in Atlanta, or get fast shipping that arrives in about 3 business days.
+                finish if you want to reuse it. Pick it up the same day in Atlanta, or get fast shipping that arrives in 3 to 5 business days.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <a href="#order" className="btn-primary">Start Your Order</a>
                 <Link to="/contact" className="btn-secondary">Ask a Question</Link>
               </div>
               <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                {['Fast 3-day shipping', 'Upload your own or we design it', 'Paper or laminated', 'Same-day pickup in Atlanta'].map((item) => (
+                {['Fast 3 to 5 day shipping', 'Upload your own or we design it', 'Paper or laminated', 'Same-day pickup in Atlanta'].map((item) => (
                   <li key={item} className="flex items-center gap-2 text-sm text-gray-600">
                     <CheckCircleIcon className="h-5 w-5 text-primary-pink" />
                     {item}
@@ -363,7 +363,7 @@ export default function OrderBanner() {
                 {[
                   'Fade-resistant ink on 36 lb. bond paper',
                   'Laminate option for reuse',
-                  'Fast shipping, arrives in about 3 business days',
+                  'Fast shipping, arrives in 3 to 5 business days',
                   'Same-day pickup in Atlanta',
                   'Proof before printing on custom designs',
                 ].map((item) => (
@@ -634,7 +634,7 @@ export default function OrderBanner() {
                 >
                   <option value="">Choose an option</option>
                   <option value="pickup">Same-day pickup</option>
-                  <option value="ship">Fast shipping (arrives in about 3 business days)</option>
+                  <option value="ship">Fast shipping (arrives in 3 to 5 business days)</option>
                 </select>
               </div>
               {isShipping && (

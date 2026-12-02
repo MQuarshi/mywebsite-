@@ -23,7 +23,7 @@ export function priceOrder(o) {
     if (it.laminated) lines.push({ name: `${it.label}${it.label ? 'laminated' : 'Laminated'} banner x${it.laminated}`, amount: (PRICES.banner + PRICES.lamination) * it.laminated });
   }
   if (custom) lines.push({ name: 'Graphic design', amount: PRICES.design });
-  if (ship) lines.push({ name: 'Fast shipping (about 3 business days)', amount: PRICES.shipping });
+  if (ship) lines.push({ name: 'Fast shipping (3 to 5 business days)', amount: PRICES.shipping });
   if (rush) lines.push({ name: 'Rush order', amount: PRICES.rush });
   const cash = lines.reduce((s, l) => s + l.amount, 0);
   const card = Math.round(((cash + 0.3) / 0.971) * 100) / 100; // same formula as the invoices
