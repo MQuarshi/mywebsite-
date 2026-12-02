@@ -75,10 +75,11 @@ export default function OrderBanner() {
   const formRef = useRef<HTMLFormElement>(null);
 
   const [design, setDesign] = useState('');
-  const [material, setMaterial] = useState('');
   const [fulfillment, setFulfillment] = useState('');
   const [rush, setRush] = useState('');
-  const [copies, setCopies] = useState(1);
+  const [paperCount, setPaperCount] = useState(0);
+  const [lamCount, setLamCount] = useState(1);
+  const bannerCount = paperCount + lamCount;
   const [fileName, setFileName] = useState('');
   const [logoName, setLogoName] = useState('');
   const [inspoCount, setInspoCount] = useState(0);
@@ -113,12 +114,12 @@ export default function OrderBanner() {
   const isRush = rush === 'yes';
 
   const total = useMemo(() => {
-    const perBanner = BASE_PRICE + (material === 'laminate' ? LAMINATE_FEE : 0);
+    const banners = BASE_PRICE * bannerCount + LAMINATE_FEE * lamCount;
     const designAdd = isCustom ? DESIGN_FEE : 0;
     const rushAdd = isRush ? RUSH_FEE : 0;
     const shipAdd = isShipping ? SHIPPING_FEE : 0;
-    return designAdd + perBanner * Math.max(1, copies) + rushAdd + shipAdd;
-  }, [material, isCustom, isRush, isShipping, copies]);
+    return designAdd + banners + rushAdd + shipAdd;
+  }, [bannerCount, lamCount, isCustom, isRush, isShipping]);
   const cardTotal = Math.round(((total + 0.3) / 0.971) * 100) / 100;
 
   const priceNote = [
@@ -131,6 +132,10 @@ export default function OrderBanner() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
+    if (bannerCount < 1) {
+      setStatus({ kind: 'err', msg: 'Add at least one banner, paper or laminated.' });
+      return;
+    }
 
     const fileInputs = [...form.querySelectorAll<HTMLInputElement>('input[type=file]')];
     const hasFiles = fileInputs.some((inp) => inp.files && inp.files.length > 0);
@@ -172,8 +177,8 @@ export default function OrderBanner() {
           email: String(fd.get('Email') || ''),
           phone: String(fd.get('Phone') || ''),
           booth: String(fd.get('Photobooth type') || ''),
-          copies,
-          lamination: material,
+          paper: paperCount,
+          laminated: lamCount,
           design,
           fulfillment,
           rush,
@@ -201,10 +206,10 @@ export default function OrderBanner() {
         setStatus({ kind: 'ok', msg: '' });
         formRef.current?.reset();
         setDesign('');
-        setMaterial('');
         setFulfillment('');
         setRush('');
-        setCopies(1);
+        setPaperCount(0);
+        setLamCount(1);
         setFileName('');
         setLogoName('');
         setInspoCount(0);
@@ -436,31 +441,32 @@ export default function OrderBanner() {
               <SectionHeading>Print Options</SectionHeading>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="itm-copies" className={labelClass}>Number of copies</label>
+                  <label htmlFor="itm-paper" className={labelClass}>Paper banners</label>
                   <input
-                    id="itm-copies"
+                    id="itm-paper"
                     type="number"
-                    name="Number of copies"
-                    min={1}
-                    value={copies}
-                    onChange={(e) => setCopies(Math.max(1, Number(e.target.value) || 1))}
+                    name="Paper banners"
+                    min={0}
+                    max={20}
+                    value={paperCount}
+                    onChange={(e) => setPaperCount(Math.min(20, Math.max(0, Number(e.target.value) || 0)))}
                     className={inputClass}
                   />
+                  <p className="mt-1 text-xs text-gray-400">${BASE_PRICE} each, single use for the gig</p>
                 </div>
                 <div>
-                  <label htmlFor="itm-material" className={labelClass}>Lamination</label>
-                  <select
-                    id="itm-material"
-                    name="Lamination"
-                    required
-                    value={material}
-                    onChange={(e) => setMaterial(e.target.value)}
+                  <label htmlFor="itm-lam" className={labelClass}>Laminated banners</label>
+                  <input
+                    id="itm-lam"
+                    type="number"
+                    name="Laminated banners"
+                    min={0}
+                    max={20}
+                    value={lamCount}
+                    onChange={(e) => setLamCount(Math.min(20, Math.max(0, Number(e.target.value) || 0)))}
                     className={inputClass}
-                  >
-                    <option value="">Select an option</option>
-                    <option value="paper">Paper — single use for the gig</option>
-                    <option value="laminate">Laminated — durable, reusable (+${LAMINATE_FEE})</option>
-                  </select>
+                  />
+                  <p className="mt-1 text-xs text-gray-400">${BASE_PRICE + LAMINATE_FEE} each, durable and reusable</p>
                 </div>
               </div>
 

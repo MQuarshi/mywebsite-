@@ -8,13 +8,16 @@ const SITE = 'https://inmomentphoto.com';
 // The price is worked out here from the order choices, never taken from the browser,
 // so nobody can edit the page and pay less.
 export function priceOrder(o) {
-  const copies = Math.min(Math.max(parseInt(o.copies, 10) || 1, 1), 20);
-  const laminate = String(o.lamination || '') === 'laminate';
+  const n = (v) => Math.min(Math.max(parseInt(v, 10) || 0, 0), 20);
+  let paper = n(o.paper);
+  let laminated = n(o.laminated);
+  if (paper + laminated < 1) laminated = 1;
   const custom = String(o.design || '') === 'custom';
   const ship = String(o.fulfillment || '') === 'ship';
   const rush = String(o.rush || '') === 'yes';
-  const lines = [{ name: `Custom photobooth banner x${copies}`, amount: PRICES.banner * copies }];
-  if (laminate) lines.push({ name: `Lamination x${copies}`, amount: PRICES.lamination * copies });
+  const lines = [];
+  if (paper) lines.push({ name: `Paper banner x${paper}`, amount: PRICES.banner * paper });
+  if (laminated) lines.push({ name: `Laminated banner x${laminated}`, amount: (PRICES.banner + PRICES.lamination) * laminated });
   if (custom) lines.push({ name: 'Graphic design', amount: PRICES.design });
   if (ship) lines.push({ name: 'Shipping (UPS Ground)', amount: PRICES.shipping });
   if (rush) lines.push({ name: 'Rush order', amount: PRICES.rush });
