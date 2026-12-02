@@ -668,8 +668,14 @@ export default function OrderBanner() {
                   {priceNote && <span className="text-xs text-gray-400">{priceNote}</span>}
                 </div>
                 <div className="text-right">
-                  <strong className="block text-2xl font-display text-ink">${total}</strong>
-                  <span className="text-xs text-gray-400">Cash App or Zelle · ${cardTotal.toFixed(2)} by card</span>
+                  {bannerCount > 0 ? (
+                    <>
+                      <strong className="block text-2xl font-display text-ink">${total}</strong>
+                      <span className="text-xs text-gray-400">Cash App or Zelle · ${cardTotal.toFixed(2)} by card</span>
+                    </>
+                  ) : (
+                    <span className="text-sm text-gray-400">Pick your booth to see your total</span>
+                  )}
                 </div>
               </div>
 
@@ -731,7 +737,7 @@ export default function OrderBanner() {
                       or by Zelle to qmekaila@gmail.com.
                     </>
                   ) : (
-                    ' Reply to your confirmation email and we will send a payment link.'
+                    ' Email inmomentatl@gmail.com and we will send you a payment link.'
                   )}
                 </p>
               )}
