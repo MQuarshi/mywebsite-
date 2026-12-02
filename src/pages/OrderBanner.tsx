@@ -45,7 +45,8 @@ async function uploadToCloudinary(file: File): Promise<string> {
 }
 
 const BASE_PRICE = 45; // per banner
-const DESIGN_FEE = 20; // one-time, "design it for me"
+const DESIGN_FEE = 30; // one-time, "design it for me"
+const SHIPPING_FEE = 18; // flat, UPS Ground
 const LAMINATE_FEE = 14; // per banner
 const RUSH_FEE = 35; // flat
 
@@ -83,6 +84,12 @@ export default function OrderBanner() {
   const [logoName, setLogoName] = useState('');
   const [inspoCount, setInspoCount] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [payment, setPayment] = useState<{ cash: number; card: number; url: string | null } | null>(null);
+  const [returned] = useState(() => {
+    const q = new URLSearchParams(window.location.search);
+    return q.get('paid') ? 'paid' : q.get('canceled') ? 'canceled' : '';
+  });
+  const [returnedTotal] = useState(() => Number(new URLSearchParams(window.location.search).get('total')) || 0);
   const [status, setStatus] = useState<{ kind: 'idle' | 'sending' | 'ok' | 'err'; msg: string }>({
     kind: 'idle',
     msg: '',
@@ -95,6 +102,12 @@ export default function OrderBanner() {
     return () => clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    if (payment || returned) {
+      setTimeout(() => document.getElementById(payment ? 'itm-pay' : 'itm-return')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+    }
+  }, [payment, returned]);
+
   const isCustom = design === 'custom';
   const isOwn = design === 'own';
   const isShipping = fulfillment === 'ship';
@@ -104,11 +117,13 @@ export default function OrderBanner() {
     const perBanner = BASE_PRICE + (material === 'laminate' ? LAMINATE_FEE : 0);
     const designAdd = isCustom ? DESIGN_FEE : 0;
     const rushAdd = isRush ? RUSH_FEE : 0;
-    return designAdd + perBanner * Math.max(1, copies) + rushAdd;
-  }, [material, isCustom, isRush, copies]);
+    const shipAdd = isShipping ? SHIPPING_FEE : 0;
+    return designAdd + perBanner * Math.max(1, copies) + rushAdd + shipAdd;
+  }, [material, isCustom, isRush, isShipping, copies]);
+  const cardTotal = Math.round(((total + 0.3) / 0.971) * 100) / 100;
 
   const priceNote = [
-    isShipping ? '+ shipping' : fulfillment === 'pickup' ? 'no shipping — pickup' : '+ shipping if shipped',
+    isShipping ? `includes $${SHIPPING_FEE} shipping` : fulfillment === 'pickup' ? 'no shipping, pickup' : `+ $${SHIPPING_FEE} if shipped`,
     isRush ? '· rush included' : '',
   ]
     .filter(Boolean)
@@ -153,7 +168,39 @@ export default function OrderBanner() {
         headers: { Accept: 'application/json' },
       });
       if (res.ok) {
-        setStatus({ kind: 'ok', msg: 'Order received — check your email for a confirmation and next steps.' });
+        const order = {
+          name: String(fd.get('Name') || ''),
+          email: String(fd.get('Email') || ''),
+          phone: String(fd.get('Phone') || ''),
+          eventDate: String(fd.get('Event date') || ''),
+          booth: String(fd.get('Photobooth type') || ''),
+          copies,
+          lamination: material,
+          design,
+          fulfillment,
+          rush,
+        };
+        setStatus({ kind: 'sending', msg: 'Getting your payment ready…' });
+        let url: string | null = null;
+        let cash = total;
+        let card = cardTotal;
+        try {
+          const pr = await fetch('/api/create-checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(order),
+          });
+          const pd = await pr.json();
+          if (pr.ok && pd.url) {
+            url = pd.url;
+            cash = pd.cash;
+            card = pd.card;
+          }
+        } catch {
+          /* card checkout unavailable, Cash App and Zelle still shown */
+        }
+        setPayment({ cash, card, url });
+        setStatus({ kind: 'ok', msg: '' });
         formRef.current?.reset();
         setDesign('');
         setMaterial('');
@@ -372,15 +419,20 @@ export default function OrderBanner() {
                 <label className={labelClass}>Which photobooth do you have?</label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {[
-                    { value: 'Inside-the-case (banner slides into the tower body)', label: 'Banner goes inside the case' },
-                    { value: 'Outside slide-in (banner slides into an external sleeve)', label: 'Banner slides in from outside' },
+                    { value: 'Inside-the-case (banner slides into the tower body)', label: 'Banner goes inside the case', img: '/images/booth-inside-case.png' },
+                    { value: 'Outside slide-in (banner slides into an external sleeve)', label: 'Banner slides in from outside', img: '/images/booth-outside-slide.png' },
                   ].map((opt) => (
                     <label
                       key={opt.value}
-                      className="flex items-start gap-3 rounded-xl border border-gray-200 p-4 cursor-pointer transition hover:border-primary-pink has-[:checked]:border-primary-pink has-[:checked]:bg-primary-pink/5"
+                      className="flex flex-col rounded-xl border border-gray-200 cursor-pointer transition hover:border-primary-pink has-[:checked]:border-primary-pink has-[:checked]:bg-primary-pink/5 overflow-hidden"
                     >
-                      <input type="radio" name="Photobooth type" value={opt.value} required className="mt-1 accent-primary-pink" />
-                      <span className="text-sm font-semibold text-ink">{opt.label}</span>
+                      {opt.img && (
+                        <img src={opt.img} alt={opt.label} className="w-full h-40 object-contain bg-gray-50 p-3" />
+                      )}
+                      <div className="flex items-start gap-3 p-4">
+                        <input type="radio" name="Photobooth type" value={opt.value} required className="mt-0.5 accent-primary-pink" />
+                        <span className="text-sm font-semibold text-ink">{opt.label}</span>
+                      </div>
                     </label>
                   ))}
                 </div>
@@ -571,7 +623,8 @@ export default function OrderBanner() {
                 ))}
               </div>
 
-              <input type="hidden" name="Estimated total" value={`$${total}${isShipping ? ' (before shipping)' : ''}`} />
+              <input type="hidden" name="Estimated total" value={`$${total} (card $${cardTotal.toFixed(2)})`} />
+              <input type="hidden" name="Payment status" value="Sent to checkout, check Stripe, Cash App or Zelle" />
 
               {/* Live price */}
               <div className="flex items-center justify-between rounded-xl bg-blush px-5 py-4">
@@ -579,19 +632,72 @@ export default function OrderBanner() {
                   <span className="block text-xs uppercase tracking-widest text-gray-500">Estimated total</span>
                   {priceNote && <span className="text-xs text-gray-400">{priceNote}</span>}
                 </div>
-                <strong className="text-2xl font-display text-ink">${total}</strong>
+                <div className="text-right">
+                  <strong className="block text-2xl font-display text-ink">${total}</strong>
+                  <span className="text-xs text-gray-400">Cash App or Zelle · ${cardTotal.toFixed(2)} by card</span>
+                </div>
               </div>
 
               <div className="text-center">
-                <p className="text-sm text-gray-500 mb-4">We'll email a proof and your exact total before charging anything.</p>
+                <p className="text-sm text-gray-500 mb-4">
+                  After you submit, you'll pay to reserve your spot in the next print batch.
+                  {isCustom ? ' Your design proof comes next, and your banner prints once you approve it.' : ''}
+                </p>
                 <button type="submit" className="btn-primary w-full" disabled={status.kind === 'sending'}>
                   {status.kind === 'sending' ? 'Sending…' : 'Submit Order'}
                 </button>
               </div>
 
-              {status.kind !== 'idle' && status.kind !== 'sending' && (
-                <p role="status" className={`text-center text-sm font-medium ${status.kind === 'ok' ? 'text-green-600' : 'text-red-500'}`}>
+              {status.kind === 'err' && (
+                <p role="status" className="text-center text-sm font-medium text-red-500">
                   {status.msg}
+                </p>
+              )}
+
+              {status.kind === 'ok' && payment && (
+                <div id="itm-pay" role="status" className="rounded-2xl border-2 border-primary-pink bg-primary-pink/5 p-6 text-center space-y-4">
+                  <p className="text-lg font-semibold text-ink">Order received. One last step: payment.</p>
+                  <p className="text-sm text-gray-600">
+                    Your total is <strong>${payment.cash}</strong> with Cash App or Zelle, or{' '}
+                    <strong>${payment.card.toFixed(2)}</strong> by card. Your banner goes into the next print batch as soon as
+                    payment comes through.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                    {payment.url && (
+                      <a href={payment.url} className="btn-primary">
+                        Pay ${payment.card.toFixed(2)} by card
+                      </a>
+                    )}
+                    <a href={`https://cash.app/$mekaila/${payment.cash}`} target="_blank" rel="noreferrer" className="btn-primary">
+                      Pay ${payment.cash} with Cash App
+                    </a>
+                  </div>
+                  <p className="text-xs text-gray-500">
+                    Zelle works too: qmekaila@gmail.com. Put your name in the note.
+                    {payment.url ? '' : " Want to pay by card? We'll text you a card link."}
+                  </p>
+                </div>
+              )}
+
+              {returned === 'paid' && (
+                <p id="itm-return" role="status" className="text-center text-sm font-medium text-green-600">
+                  Payment received, thank you! Your banner is in the next print batch. Watch your email for updates.
+                </p>
+              )}
+              {returned === 'canceled' && (
+                <p id="itm-return" role="status" className="text-center text-sm font-medium text-gray-600">
+                  Your order is saved, but the card payment wasn't finished.
+                  {returnedTotal ? (
+                    <>
+                      {' '}You can pay ${returnedTotal}{' '}
+                      <a href={`https://cash.app/$mekaila/${returnedTotal}`} className="text-primary-pink font-semibold hover:underline">
+                        with Cash App
+                      </a>{' '}
+                      or by Zelle to qmekaila@gmail.com.
+                    </>
+                  ) : (
+                    ' Reply to your confirmation email and we will send a payment link.'
+                  )}
                 </p>
               )}
 

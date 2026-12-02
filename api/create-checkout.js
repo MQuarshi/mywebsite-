@@ -1,0 +1,58 @@
+// Vercel function: POST /api/create-checkout
+// Creates a Stripe Checkout page for the exact banner order total.
+// Needs STRIPE_SECRET_KEY in Vercel > Project > Settings > Environment Variables.
+
+const PRICES = { banner: 45, lamination: 14, design: 30, shipping: 18, rush: 35 };
+const SITE = 'https://inmomentphoto.com';
+
+// The price is worked out here from the order choices, never taken from the browser,
+// so nobody can edit the page and pay less.
+export function priceOrder(o) {
+  const copies = Math.min(Math.max(parseInt(o.copies, 10) || 1, 1), 20);
+  const laminate = String(o.lamination || '') === 'laminate';
+  const custom = String(o.design || '') === 'custom';
+  const ship = String(o.fulfillment || '') === 'ship';
+  const rush = String(o.rush || '') === 'yes';
+  const lines = [{ name: `Custom photobooth banner x${copies}`, amount: PRICES.banner * copies }];
+  if (laminate) lines.push({ name: `Lamination x${copies}`, amount: PRICES.lamination * copies });
+  if (custom) lines.push({ name: 'Graphic design', amount: PRICES.design });
+  if (ship) lines.push({ name: 'Shipping (UPS Ground)', amount: PRICES.shipping });
+  if (rush) lines.push({ name: 'Rush order', amount: PRICES.rush });
+  const cash = lines.reduce((s, l) => s + l.amount, 0);
+  const card = Math.round(((cash + 0.3) / 0.971) * 100) / 100; // same formula as the invoices
+  return { lines, cash, card, fee: Math.round((card - cash) * 100) / 100 };
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  if (!process.env.STRIPE_SECRET_KEY) return res.status(500).json({ error: 'Card payments are not set up yet.' });
+  try {
+    const order = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
+    const p = priceOrder(order);
+    const form = new URLSearchParams();
+    form.append('mode', 'payment');
+    form.append('success_url', `${SITE}/order-banner?paid=1`);
+    form.append('cancel_url', `${SITE}/order-banner?canceled=1&total=${p.cash}`);
+    if (order.email) form.append('customer_email', String(order.email).slice(0, 200));
+    [...p.lines, { name: 'Card processing fee', amount: p.fee }].forEach((l, i) => {
+      form.append(`line_items[${i}][quantity]`, '1');
+      form.append(`line_items[${i}][price_data][currency]`, 'usd');
+      form.append(`line_items[${i}][price_data][unit_amount]`, String(Math.round(l.amount * 100)));
+      form.append(`line_items[${i}][price_data][product_data][name]`, l.name);
+    });
+    const meta = { name: order.name, phone: order.phone, event_date: order.eventDate, booth: order.booth, fulfillment: order.fulfillment, cash_total: String(p.cash) };
+    for (const [k, v] of Object.entries(meta)) if (v) form.append(`metadata[${k}]`, String(v).slice(0, 450));
+    form.append('payment_intent_data[description]', `Banner order for ${String(order.name || 'customer').slice(0, 100)}`);
+
+    const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: form,
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error((data.error && data.error.message) || 'Stripe error');
+    res.status(200).json({ url: data.url, cash: p.cash, card: p.card });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+}
