@@ -84,17 +84,22 @@ export default function OrderBanner() {
   const [fulfillment, setFulfillment] = useState('');
   const [rush, setRush] = useState('');
   const [booths, setBooths] = useState<Record<BoothKey, boolean>>({ inside: false, outside: false });
-  const [counts, setCounts] = useState<Record<BoothKey, { paper: number; lam: number }>>({
-    inside: { paper: 0, lam: 1 },
-    outside: { paper: 0, lam: 1 },
+  const [counts, setCounts] = useState<Record<BoothKey, { qty: number; lam: number }>>({
+    inside: { qty: 1, lam: 1 },
+    outside: { qty: 1, lam: 1 },
   });
   const chosen = BOOTHS.filter((b) => booths[b.key]);
-  const paperCount = chosen.reduce((sum, b) => sum + counts[b.key].paper, 0);
+  const paperCount = chosen.reduce((sum, b) => sum + counts[b.key].qty - counts[b.key].lam, 0);
   const lamCount = chosen.reduce((sum, b) => sum + counts[b.key].lam, 0);
   const bannerCount = paperCount + lamCount;
-  const setCount = (key: BoothKey, field: 'paper' | 'lam', value: string) =>
-    setCounts((c) => ({ ...c, [key]: { ...c[key], [field]: Math.min(20, Math.max(0, Number(value) || 0)) } }));
-  const boothSummary = chosen.map((b) => `${b.short}: ${counts[b.key].paper} paper, ${counts[b.key].lam} laminated`).join(' / ');
+  const setQty = (key: BoothKey, value: string) =>
+    setCounts((c) => {
+      const qty = Math.min(20, Math.max(1, Number(value) || 1));
+      return { ...c, [key]: { qty, lam: Math.min(c[key].lam, qty) } };
+    });
+  const setLam = (key: BoothKey, value: string) =>
+    setCounts((c) => ({ ...c, [key]: { ...c[key], lam: Math.min(c[key].qty, Math.max(0, Number(value) || 0)) } }));
+  const boothSummary = chosen.map((b) => `${b.short}: ${counts[b.key].qty} banner${counts[b.key].qty === 1 ? '' : 's'}, ${counts[b.key].lam} laminated`).join(' / ');
   const [fileName, setFileName] = useState('');
   const [logoName, setLogoName] = useState('');
   const [inspoCount, setInspoCount] = useState(0);
@@ -196,7 +201,7 @@ export default function OrderBanner() {
           email: String(fd.get('Email') || ''),
           phone: String(fd.get('Phone') || ''),
           booth: boothSummary,
-          items: chosen.map((b) => ({ style: b.key, paper: counts[b.key].paper, laminated: counts[b.key].lam })),
+          items: chosen.map((b) => ({ style: b.key, paper: counts[b.key].qty - counts[b.key].lam, laminated: counts[b.key].lam })),
           design,
           fulfillment,
           rush,
@@ -227,7 +232,7 @@ export default function OrderBanner() {
         setFulfillment('');
         setRush('');
         setBooths({ inside: false, outside: false });
-        setCounts({ inside: { paper: 0, lam: 1 }, outside: { paper: 0, lam: 1 } });
+        setCounts({ inside: { qty: 1, lam: 1 }, outside: { qty: 1, lam: 1 } });
         setFileName('');
         setLogoName('');
         setInspoCount(0);
@@ -469,30 +474,38 @@ export default function OrderBanner() {
                       {chosen.length > 1 && <p className="mb-3 text-sm font-bold text-ink">{b.short}</p>}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                          <label htmlFor={`itm-paper-${b.key}`} className={labelClass}>Paper banners</label>
+                          <label htmlFor={`itm-qty-${b.key}`} className={labelClass}>How many banners?</label>
                           <input
-                            id={`itm-paper-${b.key}`}
+                            id={`itm-qty-${b.key}`}
                             type="number"
-                            min={0}
+                            min={1}
                             max={20}
-                            value={counts[b.key].paper}
-                            onChange={(e) => setCount(b.key, 'paper', e.target.value)}
+                            value={counts[b.key].qty}
+                            onChange={(e) => setQty(b.key, e.target.value)}
                             className={inputClass}
                           />
-                          <p className="mt-1 text-xs text-gray-400">${BASE_PRICE} each, single use for the gig</p>
+                          <p className="mt-1 text-xs text-gray-400">${BASE_PRICE} each, printed on fade-resistant paper</p>
                         </div>
                         <div>
-                          <label htmlFor={`itm-lam-${b.key}`} className={labelClass}>Laminated banners</label>
-                          <input
+                          <label htmlFor={`itm-lam-${b.key}`} className={labelClass}>Laminate them?</label>
+                          <select
                             id={`itm-lam-${b.key}`}
-                            type="number"
-                            min={0}
-                            max={20}
                             value={counts[b.key].lam}
-                            onChange={(e) => setCount(b.key, 'lam', e.target.value)}
+                            onChange={(e) => setLam(b.key, e.target.value)}
                             className={inputClass}
-                          />
-                          <p className="mt-1 text-xs text-gray-400">${BASE_PRICE + LAMINATE_FEE} each, durable and reusable</p>
+                          >
+                            <option value={0}>No lamination, paper only</option>
+                            {Array.from({ length: counts[b.key].qty }, (_, i) => i + 1).map((n) => (
+                              <option key={n} value={n}>
+                                {counts[b.key].qty === 1
+                                  ? `Yes, laminate it (+$${LAMINATE_FEE})`
+                                  : n === counts[b.key].qty
+                                    ? `Laminate all ${n} (+$${LAMINATE_FEE * n})`
+                                    : `Laminate ${n} of ${counts[b.key].qty} (+$${LAMINATE_FEE * n})`}
+                              </option>
+                            ))}
+                          </select>
+                          <p className="mt-1 text-xs text-gray-400">Durable and reusable, +${LAMINATE_FEE} per banner</p>
                         </div>
                       </div>
                     </div>
