@@ -709,7 +709,7 @@ export default function OrderBanner() {
                         Pay ${payment.card.toFixed(2)} by card
                       </a>
                     )}
-                    <a href={`https://cash.app/$mekaila/${payment.cash}`} target="_blank" rel="noreferrer" className="btn-primary">
+                    <a href={`https://cash.app/$MomentCreativeLLC/${payment.cash}`} target="_blank" rel="noreferrer" className="btn-primary">
                       Pay ${payment.cash} with Cash App
                     </a>
                   </div>
@@ -731,7 +731,7 @@ export default function OrderBanner() {
                   {returnedTotal ? (
                     <>
                       {' '}You can pay ${returnedTotal}{' '}
-                      <a href={`https://cash.app/$mekaila/${returnedTotal}`} className="text-primary-pink font-semibold hover:underline">
+                      <a href={`https://cash.app/$MomentCreativeLLC/${returnedTotal}`} className="text-primary-pink font-semibold hover:underline">
                         with Cash App
                       </a>{' '}
                       or by Zelle to qmekaila@gmail.com.
